@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>依頼の読み取り</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light;--bg:#ececee;--ink:#141414;--red:#c8102e;--sub:#4a4b50}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+header{background:#0e0e0e;color:#fff;border-bottom:3px solid var(--red);padding:14px 20px;font-size:18px;font-weight:700}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+button,label.b{min-height:54px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px 14px;text-align:center}
+.main{background:var(--red);border-color:var(--red);color:#fff;font-size:19px;min-height:60px}
+button:focus-visible,label.b:focus-within,textarea:focus-visible,#out:focus-visible{outline:3px solid #1b62c4;outline-offset:2px}
+textarea{width:100%;height:150px;border:1px solid #77787e;border-radius:8px;background:#fff;color:var(--ink);font:inherit;padding:12px;resize:vertical}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+#out{background:#fff;border-radius:8px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+mark{background:#fbd5da;color:#8d0c22;font-weight:700;border-radius:3px;padding:0 2px}
+.box{border-radius:8px;padding:12px 14px;background:#fff;font-size:15px}.warn{border:2px solid var(--red)}.box p{margin:0}.box p+p{margin-top:6px}
+h2{font-size:20px;margin:6px 0 0}small{font-size:14px;color:var(--sub)}ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:14px}li{background:#d9d9dd;border-radius:6px;padding:4px 10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>依頼の読み取り</header>
+<main>
+<button class="main" id="paste" type="button" hidden>貼り付けて読み取る</button>
+<textarea id="txt" aria-label="依頼の文" placeholder="LINEの文をここに貼る"></textarea>
+<label class="b">PDF・画像を選ぶ<input id="file" type="file" accept="application/pdf,image/*" multiple></label>
+<ul id="have" aria-label="入れたもの"></ul>
+<div id="say" role="status" class="box" hidden></div>
+<section id="res" hidden style="display:flex;flex-direction:column;gap:14px">
+<h2>ドライバーへの指示文</h2>
+<div id="warn" class="box warn" hidden></div>
+<div id="out" contenteditable="true" role="textbox" aria-multiline="true" aria-label="指示文。押すと直せます"></div>
+<button class="main" id="copy" type="button">コピー</button>
+<div id="info" class="box" hidden></div>
+<button id="clear" type="button">消して次の依頼へ</button>
+</section>
+<small>文、PDF、画像は、この端末の中だけで読みます。どこにも送らず、保存もしません。</small>
+</main>
+<script>self.YOMU_CDN = true;</script>
+<script>
+/* 依頼の読み取り：文字から、ドライバーへの指示文を作る部分。
+   単体のアプリと配車システムの両方で、このファイルをそのまま使う。
+   AIは使わず、決まった言葉を探す。無い内容は推測せず「★要確認」と出す。 */
+(function (root) {
+'use strict';
+const Q = '★要確認';
+
+/* ---------- お客さんごとの形。次のお客さんは、ここに1つ足す ---------- */
+const FORMS = [{
+  id: 'obento', name: 'お弁当デリ',
+  match: t => /お弁当デリ|ワオ株式会社/.test(t) || (/受取人会社名/.test(t) && /弁当個数/.test(t)),
+  needOrder: true,
+  // 書類（PDF）があるときだけ、指示文に入れる
+  docTitles: ['受領書', '領収書', '受渡書'],
+  docs: f => [
+    '・出発前にPDFを3枚とも印刷する',
+    '・1枚目 受領書：渡さない。引き取りでお店の印、納品で納品先の印をもらい、持ち帰る',
+    '・2枚目 領収書と納品書：' + (f.pay && !isCash(f.pay) ? '納品先に渡す（現金払いではないため、渡し方は' + Q + '）' : '現金を受け取ってから納品先に渡す'),
+    '・3枚目 受渡書：引き取りのとき、配送会社印の欄に印を押してお店に渡す',
+    '・渡す前に、書類の名前と宛名を見る']
+}];
+
+/* ---------- 文字をそろえる ---------- */
+const CJK = '[\\u3000-\\u30ff\\u3400-\\u9fff\\uf900-\\ufaff々ー〜・、。（）【】]';
+const norm = s => String(s || '').normalize('NFKC').replace(/[~～]/g, '〜').replace(/\r/g, '')
+  .replace(/[⻄]/g, '西').replace(/(?<=\d)\s*[ー−‐‑–—―]\s*(?=\d)/g, '-').replace(/[ \t\u3000]+/g, ' ');
+/** 画像の読み取りで入る、文字の間の空白を消す */
+const tight = s => norm(s).replace(new RegExp('(?<=' + CJK + ') (?=\\S)|(?<=\\S) (?=' + CJK + ')', 'g'), '').trim();
+const digits = s => String(s || '').replace(/\D/g, '');
+const isCash = v => /現金|代引/.test(v || '');
+const PREF = '(?:東京都|北海道|京都府|大阪府|神奈川県|和歌山県|鹿児島県|[一-龥]{2}県)';
+const TEL = /0\d{1,4}-\d{1,4}-\d{3,4}|0[789]0\d{8}|0\d{9}(?!\d)/;
+const T1 = '(?:午前|午後|AM|PM)?\\s*\\d{1,2}(?::\\d{2}|時半|時\\d{1,2}分|時)';
+const TIME = new RegExp(T1 + '\\s*(?:(?:〜|-|から)\\s*(?:' + T1 + ')?)?\\s*(?:までに?|以降|着|頃|ごろ|必着)?|(?:〜|-)\\s*' + T1, 'i');
+
+function time(s) {
+  const m = norm(s).match(TIME); if (!m) return '';
+  return m[0].replace(/\s/g, '').replace(/(午前|午後|AM|PM)?(\d{1,2})(?::(\d{2})|時半|時(?:(\d{1,2})分)?)/gi, (x, a, h, mm, m2) => {
+    let H = +h; if (/午後|PM/i.test(a || '') && H < 12) H += 12;
+    return H + ':' + (mm || (/半/.test(x) ? '30' : (m2 || '0').padStart(2, '0')));
+  }).replace(/(\d)(?:-|から)(?=\d|$)/g, '$1〜').replace(/までに$/, 'まで');
+}
+
+const WD = '日月火水木金土';
+/** 日付を探す。「発行」の日付は配達日ではないので使わない */
+function dates(s, now) {
+  const out = []; now = now || new Date();
+  const re = /(?:(20\d\d)\s*[年\/.-]\s*)?(\d{1,2})\s*(?:月|\/|(?<=20\d\d\D\d{1,2})[-.])\s*(\d{1,2})\s*日?\s*(?:\(([日月火水木金土])(?:曜日?)?\))?\s*(発行)?/g;
+  for (const m of norm(s).matchAll(re)) {
+    const mo = +m[2], d = +m[3]; if (m[5] || mo < 1 || mo > 12 || d < 1 || d > 31) continue;
+    let y = +m[1] || now.getFullYear();
+    if (!m[1]) { const diff = (new Date(y, mo - 1, d) - now) / 864e5; if (diff < -60) y++; else if (diff > 300) y--; }
+    const dt = new Date(y, mo - 1, d); if (dt.getMonth() !== mo - 1) continue;
+    const w = WD[dt.getDay()];
+    out.push(m[4] && m[4] !== w ? Q + '（' + mo + '月' + d + '日は' + w + '曜日です。元には「' + m[4] + '」）' : mo + '月' + d + '日(' + w + ')');
+  }
+  return [...new Set(out)];
+}
+
+/** 住所のあとに続く店名を、番地の終わりで分ける */
+function splitAddr(s) {
+  s = norm(s).replace(/\s*\((?:配達先住所|お届け先)\)\s*/, ' ').replace(/^〒?\s*\d{3}-?\d{4}\s*(?=\D)/, '').trim();
+  const m = s.match(/^(\D*\d+(?:丁目|番地|番|号|-|\d)*(?:[A-Za-z]{1,2}\d*)?(?![A-Za-z]))\s*(.*)$/);
+  if (!m) return { addr: s, name: '' };
+  let addr = m[1], rest = m[2].trim();
+  const b = rest.match(/^(.*(?:ビル(?:ディング)?|マンション|タワー|ハイツ|コーポ|プラザ|センター|館|棟)?\s*(?:\d+\s*[FＦ階]|\d+号室?|(?:ビル(?:ディング)?|マンション|タワー|棟)(?=\s|$)))\s*(.*)$/);
+  if (b) { addr += (/^\d/.test(b[1]) ? ' ' : ' ') + b[1].trim(); rest = b[2].trim(); }
+  rest = rest.replace(/(店)\s*(?:株式会社|有限会社|合同会社).*$/, '$1');
+  return { addr, name: rest };
+}
+const isAddr = s => new RegExp('^(?:〒?\\s*\\d{3}-?\\d{4}\\s*)?(?:' + PREF + '|[一-龥ぁ-んァ-ヶ]{1,7}[市区郡]).*\\d').test(s) && !TEL.test(s);
+const cleanItem = s => norm(s).trim().replace(/〜([^〜]+)〜\s*※?$/, '（$1）').replace(/\s*※$/, '');
+const cleanName = s => norm(s).trim().replace(/\s*(?:御中|様|宛)$/, '').trim();
+
+/** 「（注意の文）【緊急連絡先】（名前）（電話）」を、注意と連絡先に分ける */
+function noteTel(s) {
+  s = tight(s); const m = s.match(/【?\s*緊急連絡先\s*】?\s*[:：]?\s*(.*)$/); if (!m) return { note: s.replace(/。$/, '') };
+  const t = m[1].match(TEL), who = (t ? m[1].slice(0, t.index) : m[1]).replace(/[\s:様]+$/, '').trim();
+  return { note: s.slice(0, m.index).replace(/。\s*$/, ''), tel: t ? (who ? who + '様 ' : '') + t[0] : '' };
+}
+
+/* ---------- 1. 依頼の文 ---------- */
+const KEYS = [
+  [/^(?:ご?注文番号|受注番号|オーダー番号)/, 'order'],
+  [/^(?:配達日|お?届け日|納品日|配送日|稼働日|日付|日時|日にち)/, 'date'],
+  [/^(?:お?届け時間|納品時間|配達時間)/, 'dTime'],
+  [/^(?:引き?取り?時間|集荷時間)/, 'pTime'],
+  [/^(?:お?届け(?:先)?住所|納品先?住所|配達先?住所)/, 'dAddr'],
+  [/^(?:受取人会社名|納品先名?|お?届け先名?|受取人|宛名)/, 'dName'],
+  [/^(?:受取人電話番号|納品先電話番?号?|お?届け先電話番?号?)/, 'dTel'],
+  [/^(?:店舗住所|引き?取り?先?住所|集荷先?住所)/, 'pAddr'],
+  [/^(?:店舗名|引き?取り?先名?|集荷先名?)/, 'pName'],
+  [/^緊急連絡先/, 'pTel'],
+  [/^(?:弁当個数|個数|数量|荷量)/, 'qty'],
+  [/^(?:商品名|弁当名|品名|荷物|荷姿)/, 'item'],
+  [/^(?:合計金額|代引き?金額|代金|金額|合計)/, 'amount'],
+  [/^(?:お?支払い?方法|支払)/, 'pay'],
+  [/^注意書き/, 'dNote'], [/^(?:注意事項|注意|備考|特記事項)/, 'note'],
+  [/^(?:引き?取り?|集荷|積み?地?|ピックアップ)(?=[\s:]|\d|$)/, '>p'],
+  [/^(?:納品|お?届け|配達|配送先|下ろし|降ろし|卸し?|卸地)(?=[\s:]|\d|$)/, '>d'],
+  [/^(?:住所)/, '@Addr'], [/^(?:時間|時刻)/, '@Time'], [/^(?:TEL|Tel|tel|電話(?:番号)?|連絡先|携帯)/, '@Tel'], [/^(?:店名|会社名|名前|名称|担当者?)/, '@Name']
+];
+const IDLE = /^(?:お世話|いつも|お疲れ|取り急ぎ|よろしく|宜しく|何卒|以上|こんにちは|おはよう|こんばんは|ありがとう|承知|了解|下記|以下)|(?:お願い(?:いた|致)?します|お送り(?:いた|致)?します|お送りします)。?$|^その他の?書類/;
+
+/** ハイフンの無い電話番号を読みやすくする */
+const phone = s => { const d = digits(s); return /-/.test(s) || !/^0[789]0\d{8}$/.test(d) ? s : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7); };
+const SHORT = /^[一-龥ぁ-んァ-ヶ]{2,12}\d+(?:丁目|番地?|-\d)[\d\-丁目番地号]*(?=\s|$|[^\d\-])/; // 「南青山5-7-2」のように、区が無い住所
+const POLITE = /(?:でしょうか|ますか|ください|お願い(?:いた|致)?(?:し(?:ます|たい))?(?:です)?|幸いです|ご連絡です|スケジュール(?:です)?)[。?!\s]*$/;
+const kind = s => /引き?取|ピックアップ|集荷|積み?|受け?取/.test(s) ? '引き取り' : /届|納品|配達|配送|[下降]ろ|卸/.test(s) ? '納品' : '';
+
+/** 「18:00 〇〇で引き取り」のように、時間ごとに行き先が並ぶ依頼 */
+function readPlan(T, now) {
+  const L = T.replace(/[\p{Extended_Pictographic}\ufe0f\u200d]/gu, '').split('\n').map(l => l.trim().replace(/^[■◆●◎○□▪•・*※\-\s]+/, '').trim());
+  const at = new RegExp('^(' + TIME.source + ')\\s*[:、]?\\s*(\\D.*)$', 'i'), plan = l => { const m = l.match(at); return m && !/^(?:着車|集合|開始|スタート)$/.test(m[2]) && (kind(m[2]) || /到着|出発|経由|解散|(?:にて|で|に|へ)/.test(m[2])) ? m : null; };
+  if (L.filter(plan).length < 2) return null;
+  const f = { stops: [] }, left = [], who = [], names = []; let head = null, cur = null, fare = '', relNote = '';
+  const ds = dates(T.replace(new RegExp(TEL.source, 'g'), ' '), now), rel = T.match(/明後日|明日|本日|今日/), day = { 本日: 0, 今日: 0, 明日: 1, 明後日: 2 };
+  if (ds.length === 1) { f.date = ds[0]; if (rel && !/★/.test(ds[0])) { const n = new Date(now || Date.now()); n.setDate(n.getDate() + day[rel[0]]); const md = d => (d.getMonth() + 1) + '月' + d.getDate() + '日', x = md(n); n.setDate(n.getDate() - 1); const y = md(n); if (ds[0].startsWith(y) && !ds[0].startsWith(x)) relNote = '文の「' + rel[0] + '」は、前の日に届いた文と見て、書いてある日付（' + ds[0] + '）にしました。'; else if (!ds[0].startsWith(x)) f.date = Q + '（文には「' + rel[0] + '」と「' + ds[0] + '」があります）'; } }
+  else f.date = ds.length ? Q + '（' + ds.join('／') + '）' : rel ? Q + '（文には「' + rel[0] + '」）' : '';
+  L.forEach((l, i) => {
+    if (!l) { cur = null; return; }
+    if (CHG.test(l)) { left.push(l); return; }
+    const m = plan(l);
+    if (m) { const p = m[2].match(/^(.+?)(?:にて|で|に|へ|から)\s*(.+)$/), k = kind(m[2]); cur = { t: time(m[1]), place: p ? p[1].trim() : (k ? m[2].replace(/(?:の|・|\s)*(?:商品の?)?(?:お?引き?取り?|ピックアップ|集荷|お?届け|納品|配達).*$/, '').trim() : m[2]), act: p ? p[2].trim().replace(/^到着[・、\s]+/, '') : '', k }; const br = cur.place.match(/^(.+?)\s*\((.*\d.*)\)$/); if (br) { cur.place = br[1]; cur.addr = splitAddr(br[2]).addr; } const a = isAddr(cur.place) ? splitAddr(cur.place) : null; if (a) { cur.addr = a.addr; cur.place = a.name; } const dup = f.stops.find(x => x.t === cur.t && flat(x.place) === flat(cur.place)); if (dup) { cur = dup; return; } f.stops.push(cur); return; }
+    const w = l.match(new RegExp('^(' + TIME.source + ')\\s*(着車|集合|開始|スタート)$', 'i')); if (w) { cur = head = { t: time(w[1]), w: w[2] }; return; }
+    if (isAddr(l) || SHORT.test(l)) { const a = splitAddr(l), o = cur || head || (head = { t: '' }); if (!o.addr) { o.addr = a.addr; if (a.name) o.name = cleanName(a.name); return; } }
+    const v = l.match(/(軽バン|軽貨物|軽自動車|軽|ハイエース|ワンボックス|[24]t(?:トラック|車|ショート|ロング)?|バン|トラック)\s*(?:車両)?\s*を?\s*(\d+)\s*台/i); if (v) f.car = v[1] + ' ' + v[2] + '台';
+    const h = l.match(/(助手|作業員)\s*を?\s*(\d+)\s*(?:名|人)/); if (h) f.car = (f.car ? f.car + '、' : '') + h[1] + h[2] + '名';
+    if ((v || h) && (POLITE.test(l) || l.length < 14)) return;
+    if (/^[\d,]+\s*円\s*\(?(?:税[別込抜])?/.test(l) && !/代引|現金/.test(l)) { fare = l; return; }
+    const t = l.match(TEL); if (t) { const n = l.slice(0, t.index).replace(/(?:TEL|電話|携帯|担当者?|連絡先)|[:\s]/gi, '').replace(/様$/, ''); let o = n ? who.find(x => x.n === n) : null; if (!o && !n) { const b = L.slice(0, i).reverse().find(x => x); const y = b && b.match(/^(\S{1,20})様$/); if (y) o = who.find(x => x.n === y[1]); } if (!o) who.push(o = { n }); o.tel = phone(t[0]); return; }
+    const y = l.match(/^(?:担当者?\s*[:：]?\s*)?([^\s、。]{1,20})様\s*(宛)?(.*)$/); if (y && (!y[3] || POLITE.test(y[3]))) { let o = who.find(x => x.n === y[1]); if (!o) who.push(o = { n: y[1] }); if (y[2]) o.to = true; return; }
+    if (/^(?:明後日|明日|本日|今日)[、。\s]*$/.test(l) || IDLE.test(l) || POLITE.test(l) && !/[\d]/.test(l)) return;
+    if (dates(l, now).length && (POLITE.test(l) || l.length < 14)) return;
+    left.push(l);
+  });
+  // 着車の時間と同じ行き先があれば、1つにする
+  if (head) { const o = f.stops.find(x => x.t === head.t || !head.t); if (o) { o.addr = o.addr || head.addr; o.name = head.name; o.w = head.w; } else f.stops.unshift({ ...head, place: head.name || '', act: '', k: '' }); }
+  const first = (head && f.stops.find(x => x.w)) || f.stops[0];
+  who.forEach(x => { if (x.to || x.tel) (first.who = first.who || []).push((x.n ? x.n + '様' : '') + (x.tel ? (x.n ? ' ' : 'TEL ') + x.tel : '')); else first.maybe = x.n; });
+  f.stops.forEach(x => { if (x.place && !x.addr && /\d-\d/.test(x.place)) { x.addr = x.place; x.place = ''; } });
+  return { f, left, note: [relNote, fare ? '運賃（' + fare + '）は、指示文に入れていません。' : ''].filter(Boolean) };
+}
+
+/** あとから届いた変更の知らせ。自動では直さず、目立つ所に出す */
+const CHG = /変更|訂正|修正|やっぱり|やはり|キャンセル|中止|延期|間違|追加/;
+
+function readText(text, now) {
+  const pl = readPlan(norm(text), now); if (pl) return pl;
+  const f = {}, left = [], T = norm(text), bad = {};
+  const put = (k, v) => { v = String(v || '').trim(); if (!v) return false; if (!f[k]) f[k] = v; else if (k.endsWith('Note')) f[k] += '\n' + v; else if (flat(f[k]) !== flat(v)) {
+    if (!/Time$|Addr$|^(?:date|qty|amount|order)$/.test(k)) return false;
+    const a = all[k] || (all[k] = [f[k]]); if (!a.some(x => flat(x) === flat(v))) a.push(v); f[k] = Q + '（' + a.join('／') + '）'; } return true; }, all = {};
+  let sec = '', ditto = '';
+  const loose = l => { // 見出しの無い行
+    const s = sec;
+    if (s && !isAddr(l) && !f[s + 'Addr'] && !/[。!?]/.test(l)) { // 「店名 住所」が1行のとき
+      const m = l.match(new RegExp('^(\\D{2,24}?)\\s+((?:' + PREF + '|[一-龥ぁ-んァ-ヶ]{1,7}[市区郡]).*\\d.*)$')); if (m && isAddr(m[2])) { const a = splitAddr(m[2]); put(s + 'Addr', a.addr); put(s + 'Name', cleanName(m[1])); return !a.name; } }
+    const q = l.match(/^(\D{0,20}?)\s*([\d,]+)\s*(個|箱|ケース|食|枚|台|cs)$/i); if (q) { const ok = put('qty', q[2].replace(/,/g, '') + q[3]); if (q[1]) put('item', cleanItem(q[1])); return ok; }
+    if (isAddr(l)) { if (s) { const a = splitAddr(l); put(s + 'Addr', a.addr); if (a.name) put(s + 'Name', cleanName(a.name)); return true; } return false; }
+    if (s && TEL.test(l) && l.replace(TEL, '').length < 14) { const n = l.replace(TEL, '').replace(/TEL|電話|携帯|[:\s]/gi, ''); return put(s === 'p' ? 'pPhone' : 'dTel', (n ? n.replace(/様$/, '') + '様 ' : '') + l.match(TEL)[0]); }
+    if (s && time(l) && l.replace(TIME, '').trim().length < 3) return put(s + 'Time', time(l));
+    if (s && !f[s + 'Name'] && l.length < 32 && !/[。!?]/.test(l) && !/^\d+個?$/.test(l)) return put(s + 'Name', cleanName(l));
+    return false;
+  };
+  for (let raw of T.split('\n')) {
+    let l = raw.trim(); if (!l) { if (sec && f[sec + 'Addr'] && f[sec + 'Name']) sec = ''; ditto = ''; continue; }
+    l = l.replace(/^[■◆●◎○□▪・*※\-\s]+/, '').replace(/^【([^】]{1,10})】/, '$1:').replace(/^\[([^\]]{1,10})\]/, '$1:');
+    const lead = l.match(/^\d{1,2}[月\/]\d{1,2}日?\s*(?:\(.\))?\s+(?=\D)/); // 「12/30(水) 積み …」
+    if (lead) { const d = dates(lead[0], now); if (d.length === 1 && put('date', d[0])) l = l.slice(lead[0].length); }
+    if (CHG.test(l)) { left.push(l); continue; }
+    let k = '', v = '';
+    for (const [re, key] of KEYS) { const m = l.match(re); if (m) { const r = l.slice(m[0].length).replace(/^[①②]/, ''); if (key[0] !== '>' && !/^\s*[:\s]|^$/.test(r) && !/^\d/.test(r)) continue; k = key; v = r.replace(/^[\s:]+/, '').trim(); break; } }
+    if (k[0] === '>') {
+      sec = k[1]; const t = time(v), ds = dates(v, now); if (ds.length === 1) put('date', ds[0]);
+      if (t) { put(sec + 'Time', t); v = v.replace(TIME, '').trim(); }
+      v = v.replace(/^\d{1,2}[月\/]\d{1,2}日?\s*(?:\(.\))?\s*/, '').trim();
+      if (v && !loose(v)) left.push(v); continue;
+    }
+    if (k[0] === '@') { if (!sec) { left.push(l); continue; } k = k === '@Tel' && sec === 'p' ? 'pPhone' : sec + k.slice(1); }
+    if (k === 'note') k = (sec || 'd') + 'Note';
+    if (k && !v) { ditto = k; continue; }
+    if (!k && ditto) { k = ditto; v = l; } ditto = '';
+    if (k) {
+      let ok = true;
+      if (k === 'date') { const d = dates(v, now); if (d.length === 1) put('date', d[0]); else ok = false; const t = time(v.replace(/\d+\/\d+/, '')); if (t && !f.dTime && /日時/.test(l)) left.push(l); }
+      else if (/Time$/.test(k)) ok = put(k, time(v));
+      else if (/Addr$/.test(k)) { const a = splitAddr(v); ok = put(k, a.addr); if (a.name) put(k[0] + 'Name', cleanName(a.name)); }
+      else if (/^(?:dTel|pTel|pPhone)$/.test(k)) { const t = v.match(TEL); const who = t ? v.slice(0, t.index).replace(/[\s:様]+$/, '') : ''; ok = t && put(k, (who ? who + '様 ' : '') + t[0]); }
+      else if (/Name$/.test(k)) ok = put(k, cleanName(v)) || f[k] === cleanName(v);
+      else if (/Note$/.test(k)) { const n = noteTel(v); ok = put(k, n.note) || !!n.tel; if (n.tel) put('pTel', n.tel); }
+      else if (k === 'order') { const m = v.match(/[A-Za-z0-9][A-Za-z0-9-]*/); ok = m && put(k, m[0]); }
+      else if (k === 'qty') { const m = v.match(/([\d,]+)\s*(個|箱|ケース|食|本|枚|台|件|cs)?/i); ok = m && put(k, m[1].replace(/,/g, '') + (m[2] || '個')); }
+      else if (k === 'amount') { const m = v.match(/([\d,]{3,})/); ok = m && put(k, (+m[1].replace(/,/g, '')).toLocaleString('en-US') + '円'); if (isCash(v)) put('pay', '現金払い'); }
+      else ok = put(k, k === 'item' ? cleanItem(v) : v);
+      if (!ok) left.push(l); continue;
+    }
+    if (IDLE.test(l) && !/\d/.test(l)) { if (/現金|代引/.test(l)) put('pay', '現金払い'); continue; }
+    if (loose(l)) continue;
+    // 決まった形ではない文からも、はっきり書いてあるものだけ拾う
+    let hit = false; const o = l.match(/注文番号\D{0,3}(\d{4,})/); if (o) hit = put('order', o[1]);
+    if (/代引|現金(?:払|で|回収|受)/.test(l) && !/(?:なし|無し|不要|ではな)/.test(l)) { hit = put('pay', '現金払い') || hit; const m = l.match(/([\d,]{3,})\s*円/); if (m) put('amount', (+m[1].replace(/,/g, '')).toLocaleString('en-US') + '円'); }
+    const only = l.replace(/20\d\d[年\/-]|\d{1,2}[月\/-]\d{1,2}日?|\(.\)|\s/g, ''); if (dates(l, now).length && !only) hit = true;
+    if (!hit && !IDLE.test(l)) left.push(l);
+  }
+  if (!f.date) { const d = dates(T.replace(new RegExp(TEL.source, 'g'), ' '), now); if (d.length === 1) f.date = d[0]; else if (d.length > 1) f.date = Q + '（' + d.join('／') + '）'; else { const m = T.match(/明後日|明日|本日|今日|翌日/); if (m) f.date = Q + '（文には「' + m[0] + '」）'; } }
+  const fm = FORMS.find(x => x.match(T)); if (fm) f.form = fm.id;
+  return { f, left };
+}
+
+/* ---------- 2. 文字が入ったPDF ---------- */
+/** pages: [{w,h,items:[{s,x,y,h,w}]}]  yは下が0 */
+function pdfSegs(page) {
+  const seen = [], rows = [];
+  page.items.forEach(i => { // 太字は同じ文字が2回書かれているので、1つにする
+    const s = norm(i.s); if (!s.trim() || seen.some(o => o.s === s && Math.abs(o.x - i.x) < 1.2 && Math.abs(o.y - i.y) < 1.2)) return; seen.push({ ...i, s });
+  });
+  seen.sort((a, b) => b.y - a.y).forEach(i => { const r = rows.find(r => Math.abs(r.y - i.y) < Math.min(i.h, r.h) * .35); r ? r.t.push(i) : rows.push({ y: i.y, h: i.h, t: [i] }); });
+  const segs = [];
+  rows.forEach(r => { let c = null; r.t.sort((a, b) => a.x - b.x).forEach(i => {
+    const gap = c ? i.x - (c.x + c.w) : 0;
+    if (c && gap < i.h * 1.5) { c.s += (gap > i.h * .2 ? ' ' : '') + i.s.trim(); c.w = i.x + i.w - c.x; } else segs.push(c = { s: i.s.trim(), x: i.x, y: i.y, w: i.w, h: i.h });
+  }); });
+  return segs;
+}
+function readPdf(pages, now) {
+  const P = pages.map(p => ({ ...p, segs: pdfSegs(p) }));
+  const text = P.map(p => p.segs.map(s => s.s).join('\n')).join('\n\n'), form = FORMS.find(x => x.match(text));
+  if (!form) { // 決まった形ではないPDFは、行に直して文と同じ読み方をする
+    const lines = P.map(p => { const o = []; p.segs.forEach(s => { const r = o.find(r => Math.abs(r.y - s.y) < s.h * .35); r ? r.t.push(s) : o.push({ y: s.y, t: [s] }); }); return o.map(r => r.t.sort((a, b) => a.x - b.x).map(s => s.s).join(' ')).join('\n'); }).join('\n');
+    const r = readText(lines, now); r.text = lines; return r;
+  }
+  const f = { form: form.id }, titles = [];
+  const o = text.match(/注文番号\s*(\d+)/); if (o) f.order = o[1];
+  const orders = [...new Set([...text.matchAll(/注文番号\s*(\d+)/g)].map(m => m[1]))];
+  if (orders.length > 1) f.order = Q + '（' + orders.join('／') + '）';
+  P.forEach(p => {
+    const big = p.segs.filter(s => s.h > 12.5).map(s => s.s.replace(/\s/g, '')); titles.push(...big);
+    const block = (side) => p.segs.filter(s => (side === 'L' ? s.x < p.w * .3 : s.x > p.w * .5) && s.h > 8 && s.y < p.h * .9 && s.y > p.h * .7).sort((a, b) => b.y - a.y);
+    if (big.includes('受領書')) {
+      const b = block('R').filter(s => !/発行|注文番号/.test(s.s)); let a = '', n = '';
+      for (const s of b) { if (/御中$|様$/.test(s.s)) { n = cleanName(s.s); break; } if (/^No|数量/.test(s.s)) break; a += s.s; }
+      if (a) f.dAddr = splitAddr(a).addr; if (n) f.dName = n;
+      const head = p.segs.find(s => /店舗名.*弁当名/.test(s.s)), qh = p.segs.find(s => s.s === '数量');
+      if (head && qh) {
+        const nos = p.segs.filter(s => /^\d+$/.test(s.s) && s.x < head.x && s.y < head.y).sort((a, b) => b.y - a.y), items = [];
+        nos.forEach((no, i) => {
+          const top = i ? (nos[i - 1].y + no.y) / 2 : head.y - 2, bot = nos[i + 1] ? (nos[i + 1].y + no.y) / 2 : no.y - 22;
+          const c = p.segs.filter(s => s.y < top && s.y > bot && s.x > no.x + 20), q = c.find(s => /^[\d,]+$/.test(s.s) && s.x > qh.x - 10);
+          const w = c.filter(s => s.x < qh.x - 20).sort((a, b) => a.x - b.x || b.y - a.y), col = [];
+          w.forEach(s => { const k = col.find(k => Math.abs(k.x - s.x) < 4); k ? k.s += s.s : col.push({ x: s.x, s: s.s }); });
+          if (col[0]) f.brand = f.brand && f.brand !== col[0].s ? f.brand + '、' + col[0].s : col[0].s;
+          items.push({ n: cleanItem((col[1] || {}).s || ''), q: q ? q.s.replace(/,/g, '') : '' });
+        });
+        const good = items.filter(i => i.n || i.q);
+        if (good.length === 1) { f.item = good[0].n; if (good[0].q) f.qty = good[0].q + '個'; }
+        else if (good.length) { f.items = good.map(i => '・' + (i.n || Q) + ' ' + (i.q ? i.q + '個' : Q)).join('\n'); if (good.every(i => i.q)) f.qty = good.reduce((s, i) => s + +i.q, 0) + '個'; }
+      }
+    }
+    if (big.includes('受渡書')) { const s = block('L').find(s => isAddr(s.s)); if (s) { const a = splitAddr(s.s); f.pAddr = a.addr; if (a.name) f.pName = a.name; } }
+    if (big.includes('領収書')) { const m = p.segs.map(s => s.s).join('\n').match(/^金額:\s*¥\s*([\d,]+)/m); if (m) f.amount = (+m[1].replace(/,/g, '')).toLocaleString('en-US') + '円'; if (!f.dName) { const s = p.segs.filter(s => s.x < p.w * .3 && s.y > p.h * .85)[0]; if (s) f.dName = cleanName(s.s); } }
+  });
+  f.docs = form.docTitles.every(t => titles.includes(t)); const miss = form.docTitles.filter(t => !titles.includes(t));
+  return { f, left: [], text, warn: miss.length ? ['PDFに「' + miss.join('」「') + '」がありません。'] : [] };
+}
+
+/* ---------- 3. 表の画像（マスごとに読んだもの） ---------- */
+const LABELS = { '通し番号': '', '注文番号': 'order', '配達日': 'date', 'お届け時間': 'dTime', 'お届け住所': 'dAddr', '受取人会社名': 'dName', '受取人': 'dName2', 'お支払い方法': 'pay', '受取人電話番号①': 'dTel', '受取人電話番号②': 'dTel2', '注意書き': 'dNote', '店舗名': 'brand', '店舗住所': 'pAddr', '注意事項': 'pNote', '商品番号': '', '商品名': 'item', '価格': 'price', '個数': 'qty1', '合計': 'sum', '弁当個数': 'qty', '合計金額': 'amount', 'その他': '' };
+function dist(a, b) { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; }
+const like = (a, b) => 1 - dist(a, b) / Math.max(a.length, b.length, 1);
+function label(s) { s = tight(s).replace(/[|\[\]_\s]/g, ''); if (!s || s.length > 11) return null; let best = null, sc = 0; for (const k in LABELS) { const v = like(s, k); if (v > sc) { sc = v; best = k; } } if (/^受取人電話番号/.test(s)) best = /[②2]/.test(s.slice(7)) ? '受取人電話番号②' : '受取人電話番号①'; return sc >= (s.length <= 3 ? .99 : .7) ? best : null; }
+/** cells: [{x,y,w,h,t,n}] t=読んだ文字 n=数字だけで読み直したもの */
+function readCells(cells, now) {
+  const f = {}, warn = [], C = cells.filter(c => c.t || c.h > c.w).map(c => ({ ...c, t: tight(c.t), k: label(c.t) }));
+  if (C.filter(c => c.k).length < 6) return null;
+  const sameRow = (a, b) => Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > Math.min(a.h, b.h) * .6, over = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > Math.min(a.w, b.w) * .5;
+  const right = c => C.filter(o => o !== c && o.x >= c.x + c.w - 4 && sameRow(c, o)).sort((a, b) => a.x - b.x)[0], below = c => C.filter(o => o !== c && o.y >= c.y + c.h - 4 && o.y < c.y + c.h * 2.2 && over(c, o)).sort((a, b) => a.y - b.y)[0];
+  const V = {}, G = {}, items = [];
+  C.filter(c => c.k).forEach(c => { const r = right(c), rl = r && r.k, head = /^(商品名|価格|個数|合計|商品番号)$/.test(c.k); const v = head ? below(c) : (r && !rl ? r : null); if (v && LABELS[c.k]) { V[LABELS[c.k]] = v; G[LABELS[c.k]] = c; } });
+  // 注意書き（縦書きの見出し）は、縦長のマスの右側を読む
+  if (!V.dNote) { const n = C.filter(c => c.h > c.w * 1.4 && c.h > 30).map(right).filter(v => v && !v.k)[0]; if (n) V.dNote = n; }
+  // この表は、注文番号と同じ行に配達日がある。見出しが読めなくても、日付の形なら配達日とする
+  if (!V.date && G.order) { const v = C.filter(c => !c.k && sameRow(G.order, c) && /^20\d\d-\d\d-\d\d$/.test(c.t)); if (v.length === 1) V.date = v[0]; }
+  const g = k => V[k] ? V[k].t.replace(/^[|_\s]+|[|_\s]+$/g, '') : '';
+  // 数字は2通りで読み、違っていたら要確認にする
+  const num = (k, name) => { if (!V[k]) return ''; const a = digits(V[k].t.replace(/[.,]/g, '')), b = digits(V[k].n || ''); if (a && b && a !== b) { warn.push(name + 'の数字が、はっきり読めません（' + a + ' か ' + b + '）。'); return Q + '（' + a + '／' + b + '）'; } return a || b; };
+  f.order = num('order', '注文番号');
+  const d = dates(g('date'), now); if (d.length) f.date = d[0]; else { const x = digits(g('date')); if (/^20\d{6}$/.test(x)) f.date = dates(x.slice(0, 4) + '-' + x.slice(4, 6) + '-' + x.slice(6), now)[0]; }
+  if (V.date && V.date.n && f.date && digits(V.date.n) && digits(V.date.n) !== digits(g('date'))) f.date = Q + '（' + f.date + '／' + V.date.n + '）';
+  let t = g('dTime').replace(/(\d{1,2}:\d{2})\D{1,4}(\d{1,2}:\d{2})/, '$1〜$2'); f.dTime = time(t);
+  f.dName = cleanName(g('dName') || g('dName2')); f.brand = g('brand');
+  if (g('dAddr')) f.dAddr = splitAddr(g('dAddr')).addr;
+  // 住所は、読み直して字がそろわなければ知らせる。数字が違えば要確認にする
+  const shaky = (k, name) => { const c = V[k]; if (!c || !c.alt) return ''; const a = c.alt.filter(Boolean).map(x => splitAddr(x).addr); if (new Set(a.map(digits)).size > 1) return Q + '（' + [...new Set(a)].join('／') + '）'; if (new Set(a.map(x => x.replace(/\s/g, ''))).size > 1) warn.push(name + 'の住所の字が、はっきり読めません（' + [...new Set(a)].join(' か ') + '）。元の画像と見比べてください。'); return ''; };
+  f.dAddr = shaky('dAddr', '納品') || f.dAddr;
+  if (g('pAddr')) { const a = splitAddr(g('pAddr')); f.pAddr = shaky('pAddr', '引き取り') || a.addr; f.pName = a.name; }
+  const tel = g('dTel').match(TEL), t2 = digits(g('dTel2')), n1 = V.dTel ? digits(V.dTel.n) : '';
+  if (tel) { const a = digits(tel[0]); f.dTel = n1 && n1 !== a && t2 !== a ? Q + '（' + tel[0] + '）' : tel[0]; if (/^0\d{9,10}$/.test(t2) && t2 !== a && like(t2, a) < .7) f.dTel += '／' + t2; } else if (V.dTel) f.dTel = Q;
+  if (g('dNote')) { const s = g('dNote'), m = s.match(/【?(\d{1,2}:\d{2})\D{1,3}(\d{1,2}:\d{2})のお届け】?/); f.dNote = s.replace(/【?[^【】]*のお届け】?/, '').replace(/。$/, ''); if (m) { const u = m[1] + '〜' + m[2]; if (!f.dTime) f.dTime = u; else if (f.dTime === time(m[1])) f.dTime = u; else if (f.dTime !== u) f.dTime = Q + '（' + f.dTime + '／注意書きは' + u + '）'; } }
+  if (g('pNote')) { const n = noteTel(g('pNote')); f.pNote = n.note; if (n.tel) f.pTel = n.tel; else if (/緊急連絡先/.test(g('pNote'))) f.pTel = Q; }
+  f.pay = g('pay'); f.item = cleanItem(g('item'));
+  // 品物が2行以上あるとき
+  if (V.item && G.item) { let c = V.item; while (c) { const r = C.filter(o => sameRow(c, o)), at = k => G[k] && r.find(o => over(G[k], o)); items.push({ n: cleanItem(c.t), q: at('qty1') ? digits(at('qty1').t) : '' }); const nx = below(c); if (!nx || nx.k || nx.y > c.y + c.h * 1.4 || Math.abs(nx.x - c.x) > 6 || Math.abs(nx.w - c.w) > 8 || !nx.t) break; c = nx; } if (items.length > 1) f.items = items.map(i => '・' + i.n + ' ' + (i.q ? i.q + '個' : Q)).join('\n'); }
+  const q = num('qty', '個数') || (items.length < 2 ? num('qty1', '個数') : ''); if (q) f.qty = q + (/★/.test(q) ? '' : '個');
+  const a = num('amount', '金額') || (items.length < 2 ? num('sum', '金額') : ''); if (a) f.amount = /★/.test(a) ? a : (+a).toLocaleString('en-US') + '円';
+  const p = +digits(g('price')), s = +digits(g('sum').replace(/[.,]/g, '')), q1 = +digits(g('qty1')); if (items.length === 1 && p && q1 && s && p * q1 !== s) warn.push('単価 × 個数が、合計と合いません。金額を確かめてください。');
+  if (C.some(c => c.k === '受取人会社名') && C.some(c => c.k === '弁当個数')) f.form = 'obento';
+  Object.keys(f).forEach(k => { if (!f[k]) delete f[k]; });
+  return { f, left: [], warn };
+}
+
+/* ---------- 合わせる ---------- */
+const NAME = { order: '注文番号', date: '配達日', pTime: '引き取りの時間', pName: '引き取り先', pAddr: '引き取りの住所', dTime: '納品の時間', dName: '納品先', dAddr: '納品の住所', dTel: '納品先の電話', pTel: '緊急連絡先', pPhone: '引き取り先の電話', item: '荷物', qty: '個数', amount: '金額', pay: '支払い方法', brand: '書類の店名', pNote: '引き取りの注意', dNote: '納品の注意', items: '荷物' };
+const flat = s => tight(s).replace(/[\s（）()〜・、。]/g, '').replace(new RegExp('^' + PREF), '').replace(/様$/, '');
+const range = s => { const m = String(s).match(/^(\d+):(\d+)〜(\d+):(\d+)$/); return m && [m[1] * 60 + +m[2], m[3] * 60 + +m[4]]; }, point = s => { const m = String(s).match(/^(\d+):(\d+)(?:まで|着|必着)?$/); return m && m[1] * 60 + +m[2]; };
+/** list: [{src:'文'|'PDF'|'画像', f, left, warn}] */
+function merge(list) {
+  const f = {}, info = [], warn = [], left = [];
+  list.forEach(r => { info.push(...(r.note || [])); if (r.f.stops && !f.stops) f.stops = r.f.stops; if (r.f.car) f.car = r.f.car; warn.push(...(r.warn || [])); left.push(...(r.left || [])); if (r.f.docs) f.docs = true; if (r.f.form) f.form = r.f.form; });
+  const orders = [...new Set(list.map(r => r.f.order).filter(o => o && !/★/.test(o)))]; if (orders.length > 1) warn.unshift('注文番号が違います（' + orders.join('、') + '）。別の依頼が混ざっていないか、確かめてください。');
+  ['p', 'd'].forEach(k => { if (list.some(r => r.src !== '画像' && r.f[k + 'Addr'])) { const n = k === 'p' ? '引き取りの住所の字' : '納品の住所の字'; for (let i = warn.length; i--;) if (warn[i].startsWith(n)) warn.splice(i, 1); } });
+  for (const k in NAME) {
+    let v = list.filter(r => r.f[k]).map(r => ({ v: r.f[k], s: r.src })); if (!v.length) continue;
+    const sure = v.filter(x => !/★/.test(x.v)); if (sure.length) v = sure;
+    v.sort((a, b) => (a.s === '画像') - (b.s === '画像')); // 画像の読み取りは読み違いがあるので、ほかを先にする
+    let cur = v[0]; const other = [];
+    v.slice(1).forEach(x => {
+      const a = flat(cur.v), b = flat(x.v); if (a === b) { if (x.v.length > cur.v.length && x.s !== '画像') cur = x; return; }
+      if (/Time$/.test(k)) { const A = range(cur.v), B = range(x.v), pa = point(cur.v), pb = point(x.v);
+        if (A && pb !== null && pb >= A[0] && pb <= A[1]) { info.push(NAME[k] + '：' + x.s + 'は' + x.v + '、' + cur.s + 'は' + cur.v + '。' + cur.v + 'に合わせました。'); return; }
+        if (B && pa !== null && pa >= B[0] && pa <= B[1]) { info.push(NAME[k] + '：' + cur.s + 'は' + cur.v + '、' + x.s + 'は' + x.v + '。' + x.v + 'に合わせました。'); cur = x; return; } }
+      if (/Name|Addr|item|brand/.test(k)) { const dg = digits(a) === digits(b) || (/Name|brand/.test(k)); if (dg && (a.includes(b) || b.includes(a))) { if (x.v.length > cur.v.length && x.s !== '画像') cur = x; return; } if (dg && (x.s === '画像' || cur.s === '画像') && like(a, b) > .55) return; }
+      if (/Note$/.test(k)) { cur = { v: cur.v + '\n' + x.v, s: cur.s }; return; }
+      if (k === 'pay' && isCash(cur.v) && isCash(x.v)) return;
+      other.push(x);
+    });
+    f[k] = other.length ? Q + '（' + [cur, ...other].map(x => x.s + 'は' + x.v).join('／') + '）' : cur.v;
+    if (k === 'brand' && other.length) f[k] = cur.v;
+  }
+  const chg = left.filter(l => CHG.test(l)); chg.forEach(l => warn.push('変更や追加の知らせがあります。指示文には入れていません：' + l));
+  return { f, info, warn, left: left.filter(l => !chg.includes(l)) };
+}
+
+/* ---------- 指示文にする ---------- */
+function format(r) {
+  const f = r.f, form = FORMS.find(x => x.id === f.form) || {}, o = [], L = (...a) => a.forEach(x => x && o.push(x));
+  L('【' + (f.date ? (/^★/.test(f.date) ? '配達日：' + f.date : f.date) : '配達日：' + Q) + '】');
+  if (f.order || form.needOrder) L('注文番号 ' + (f.order || Q));
+  if (f.car) L('車：' + f.car);
+  if (f.stops) f.stops.forEach(x => {
+    o.push(''); L('■' + (x.t || '時間' + Q) + ' ' + (x.k || x.w || ''), x.maybe ? Q + ' ' + x.maybe + '様（この場所の名前ですか）' : '', [x.place, x.name].filter(Boolean).join(' '), x.addr || '住所：' + Q);
+    (x.who || []).forEach(w => L('担当：' + w)); if (x.act && !/^(?:お?引き?取り|ピックアップ|集荷|お?届け|納品|到着|積み?込み?)$/.test(x.act)) L('内容：' + x.act);
+  });
+  else {
+  o.push(''); L('■引き取り ' + (f.pTime || '時間' + Q), f.pName || '店の名前：' + Q, f.pAddr || '住所：' + Q);
+  if (f.brand && f.pName && !flat(f.pName).includes(flat(f.brand))) L('※書類の店名は「' + f.brand + '」');
+  if (f.pPhone) L('TEL ' + f.pPhone); if (f.pNote) f.pNote.split('\n').forEach(n => L('注意：' + n)); if (f.pTel) L('緊急連絡先：' + f.pTel);
+  o.push(''); L('■納品 ' + (f.dTime || '時間' + Q), f.dName ? f.dName + (/様$|★/.test(f.dName) ? '' : ' 様') : '名前：' + Q, f.dAddr || '住所：' + Q);
+  if (f.dTel) L('TEL ' + f.dTel); if (f.dNote) f.dNote.split('\n').forEach(n => L('注意：' + n));
+  }
+  if (f.stops && !f.item && !f.items && !f.qty) {} else {
+  o.push(''); L('■荷物'); if (f.items) L(f.items, f.qty ? '合計 ' + f.qty : ''); else L(f.item || f.qty ? ((f.item || '') + ' ' + (f.qty || '個数' + Q)).trim() : Q); }
+  if (isCash(f.pay) && !/★/.test(f.pay)) { o.push(''); L('■代引 現金' + (f.amount || '（金額' + Q + '）')); }
+  else if (f.amount && (!f.pay || /★/.test(f.pay))) { o.push(''); L('■金額 ' + f.amount, '支払い方法：' + (f.pay || Q)); }
+  if (f.docs && form.docs) { o.push(''); L('■書類の渡し方', ...form.docs(f)); }
+  o.push('', '終わったら連絡をお願いします。');
+  return o.join('\n');
+}
+
+const api = { Q, FORMS, readText, readPdf, readCells, merge, format, norm, tight, label, like, digits, time, dates, splitAddr };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Yomitori = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
+/* 依頼の読み取り：PDFと画像を、この端末の中だけで文字にする部分。外には送らない。 */
+(function (root) {
+'use strict';
+// YOMU_CDN のときは、読み取りの部品だけを jsDelivr から読み込む（依頼の内容は送らない）
+const BASE = root.YOMU_BASE || './', CDN = root.YOMU_CDN ? 'https://cdn.jsdelivr.net/npm/' : '', once = {};
+const FAR = { 'pdf.min.js': 'pdfjs-dist@3.11.174/build/pdf.min.js', 'pdf.worker.min.js': 'pdfjs-dist@3.11.174/build/pdf.worker.min.js', 'tesseract.min.js': 'tesseract.js@5.1.1/dist/tesseract.min.js', 'worker.min.js': 'tesseract.js@5.1.1/dist/worker.min.js', '': 'tesseract.js-core@5.1.1' };
+const url = f => CDN && f in FAR ? CDN + FAR[f] : new URL(BASE + f, location.href).href;
+const script = f => once[f] || (once[f] = new Promise((ok, ng) => { const s = document.createElement('script'); s.src = url(f); s.onload = ok; s.onerror = () => { delete once[f]; ng(new Error('読み取りの部品を読み込めませんでした。電波を確かめて、もう一度試してください。')); }; document.head.append(s); }));
+const json = async f => { const r = await fetch(url(f)); if (!r.ok) throw new Error('読み取りの部品を読み込めませんでした。電波を確かめて、もう一度試してください。'); return r.json(); };
+const bytes = b64 => { const s = atob(b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+
+let cmaps;
+class CMaps { constructor() {} async fetch({ name }) { cmaps = cmaps || await json('cmaps.json'); if (!cmaps[name]) throw new Error('CMap ' + name); return { cMapData: bytes(cmaps[name]), compressionType: 1 }; } }
+async function openPdf(data) {
+  await script('pdf.min.js'); pdfjsLib.GlobalWorkerOptions.workerSrc = url('pdf.worker.min.js');
+  return pdfjsLib.getDocument(CDN ? { data, cMapUrl: CDN + 'pdfjs-dist@3.11.174/cmaps/', cMapPacked: true, isEvalSupported: false } : { data, CMapReaderFactory: CMaps, useWorkerFetch: false, isEvalSupported: false }).promise;
+}
+
+let wk, wkp;
+const worker = () => wkp || (wkp = (async () => {
+  await script('tesseract.min.js');
+  if (CDN) return wk = await Tesseract.createWorker('jpn', 1, { workerPath: url('worker.min.js'), corePath: url(''), langPath: CDN + '@tesseract.js-data/jpn@1.0.0/4.0.0_best_int' });
+  const d = await json('jpn.json');
+  wk = await Tesseract.createWorker([{ code: 'jpn', data: bytes(d.data) }], 1, { workerPath: url('worker.min.js'), corePath: url(''), workerBlobURL: false, cacheMethod: 'none' }); return wk;
+})().catch(e => { wkp = null; throw e; }));
+
+/** 表の線を見つけて、マスに分ける */
+function findCells(c) {
+  const W = c.width, H = c.height, px = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, g = new Uint8Array(W * H);
+  for (let i = 0; i < g.length; i++) g[i] = (px[i * 4] * 77 + px[i * 4 + 1] * 150 + px[i * 4 + 2] * 29) >> 8;
+  const hist = new Uint32Array(256); for (let i = 0; i < g.length; i++) if (g[i] > 120) hist[g[i]]++; let bg = 255, m = 0; for (let i = 121; i < 256; i++) if (hist[i] > m) { m = hist[i]; bg = i; }
+  const th = bg - 70, line = new Uint8Array(W * H), minH = Math.max(50, W * .035);
+  for (let y = 0; y < H; y++) for (let x = 0, s = -1; x <= W; x++) { const k = x < W && g[y * W + x] < th; if (k && s < 0) s = x; if (!k && s >= 0) { if (x - s >= minH) for (let i = s; i < x; i++) line[y * W + i] = 1; s = -1; } }
+  const near = (x, y) => { for (let j = Math.max(0, y - 3); j <= Math.min(H - 1, y + 3); j++) for (let i = Math.max(0, x - 2); i <= Math.min(W - 1, x + 2); i++) if (line[j * W + i] === 1) return true; return false; };
+  for (let x = 0; x < W; x++) for (let y = 0, s = -1; y <= H; y++) { const k = y < H && g[y * W + x] < th; if (k && s < 0) s = y; if (!k && s >= 0) { if (y - s >= 14 && near(x, s) && near(x, y - 1)) for (let i = s; i < y; i++) line[i * W + x] = line[i * W + x] || 2; s = -1; } }
+  const fat = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (line[y * W + x]) for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const X = x + i, Y = y + j; if (X >= 0 && Y >= 0 && X < W && Y < H) fat[Y * W + X] = 1; }
+  const cells = [], st = new Int32Array(W * H);
+  for (let p = 0; p < fat.length; p++) if (!fat[p]) {
+    let n = 0, a = 0, x0 = W, x1 = 0, y0 = H, y1 = 0; st[n++] = p; fat[p] = 1;
+    while (n) { const q = st[--n], x = q % W, y = (q - x) / W; a++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      if (x && !fat[q - 1]) { fat[q - 1] = 1; st[n++] = q - 1; } if (x < W - 1 && !fat[q + 1]) { fat[q + 1] = 1; st[n++] = q + 1; } if (y && !fat[q - W]) { fat[q - W] = 1; st[n++] = q - W; } if (y < H - 1 && !fat[q + W]) { fat[q + W] = 1; st[n++] = q + W; } }
+    const w = x1 - x0 + 1, h = y1 - y0 + 1; if (w >= 18 && h >= 11 && a > w * h * .85 && !(w > W * .97 && h > H * .5)) cells.push({ x: x0, y: y0, w, h });
+  }
+  // 黒い余白など、文字の無いマスは外す
+  return cells.filter(k => { let lo = 0, d = 0, l = k.x + k.w, e = k.x; for (let y = k.y; y < k.y + k.h; y++) for (let x = k.x; x < k.x + k.w; x++) { const v = g[y * W + x]; if (v < th) { d++; if (x > k.x + 1 && x < k.x + k.w - 2) { if (x < l) l = x; if (x > e) e = x; } } if (v > bg - 30) lo++; } k.ink = d; k.l = Math.max(k.x + 1, l - 5); k.r = Math.min(k.x + k.w - 1, e + 6); return lo > k.w * k.h * .5; }).sort((a, b) => a.y - b.y || a.x - b.x);
+}
+function crop(c, k, z) { const o = document.createElement('canvas'), p = 20; o.width = k.w * z + p * 2; o.height = k.h * z + p * 2; const t = o.getContext('2d'), b = c.getContext('2d').getImageData(k.x + 1, k.y + 1, 1, 1).data; t.fillStyle = `rgb(${b[0]},${b[1]},${b[2]})`; t.fillRect(0, 0, o.width, o.height); t.imageSmoothingQuality = 'high'; t.drawImage(c, k.x, k.y, k.w, k.h, p, p, k.w * z, k.h * z); return o; }
+
+async function readCanvas(c, say, now) {
+  const w = await worker(), Y = root.Yomitori, cells = findCells(c);
+  if (cells.length >= 8) {
+    const z = Math.min(4, Math.max(1, 66 / Math.max(14, Math.min(...cells.map(k => k.h)))));
+    for (let i = 0; i < cells.length; i++) { const k = cells[i]; say('画像を読んでいます（' + Math.round(i / cells.length * 100) + '%）'); if (!k.ink || k.h > k.w) { k.t = ''; continue; }
+      const part = k.r - k.l > 6 ? { x: k.l, y: k.y + 1, w: k.r - k.l, h: k.h - 2 } : k, im = crop(c, part, z); await w.setParameters({ tessedit_pageseg_mode: k.h > 45 && k.w > 200 ? '6' : '7', tessedit_char_whitelist: '' }); k.t = (await w.recognize(im)).data.text.trim();
+      for (const m of ['6', '8']) if (!k.t && k.ink > 12) { await w.setParameters({ tessedit_pageseg_mode: m }); k.t = (await w.recognize(im)).data.text.trim(); }
+      // 漢字の入ったマスは、大きさを変えて3回読み、一番そろったものを使う
+      if (/[一-龥ァ-ヶ]/.test(k.t) && !Y.label(k.t)) {
+        await w.setParameters({ tessedit_pageseg_mode: k.h > 45 && k.w > 200 ? '6' : '7' }); const v = [Y.tight(k.t)];
+        for (const q of [1.35, .8]) v.push(Y.tight((await w.recognize(crop(c, part, z * q))).data.text));
+        const sc = v.map(a => v.reduce((n, b) => n + Y.like(a, b), 0)); k.t = v[sc.indexOf(Math.max(...sc))]; k.alt = v;
+      }
+      const s = Y.tight(k.t); if (!Y.label(s) && Y.digits(s).length >= 2 && !/[ぁ-んァ-ヶ一-龥]/.test(s)) { await w.setParameters({ tessedit_char_whitelist: '0123456789-:,.' }); k.n = (await w.recognize(im)).data.text.trim(); }
+    }
+    await w.setParameters({ tessedit_char_whitelist: '' }); const r = Y.readCells(cells, now); if (r) return { ...r, src: '画像' };
+  }
+  say('画像を読んでいます'); await w.setParameters({ tessedit_pageseg_mode: '3', tessedit_char_whitelist: '' });
+  const z = c.width < 1400 ? Math.min(2.5, 2000 / c.width) : 1, t = Y.tightLines((await w.recognize(z > 1 ? crop(c, { x: 0, y: 0, w: c.width, h: c.height }, z) : c)).data.text), r = Y.readText(t, now);
+  return { ...r, src: '画像', text: t };
+}
+async function image(blob) {
+  const u = URL.createObjectURL(blob); try { const im = new Image(); im.src = u; await im.decode(); const s = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); const t = c.getContext('2d', { willReadFrequently: true }); t.fillStyle = '#fff'; t.fillRect(0, 0, c.width, c.height); t.drawImage(im, 0, 0, c.width, c.height); return c; }
+  catch (e) { throw new Error('この画像は開けませんでした。'); } finally { URL.revokeObjectURL(u); }
+}
+/** PDFか画像を1つ読む */
+async function file(blob, say, now) {
+  const head = new Uint8Array(await blob.slice(0, 5).arrayBuffer()), isPdf = String.fromCharCode(...head) === '%PDF-';
+  if (!isPdf) return [await readCanvas(await image(blob), say, now)];
+  say('PDFを読んでいます'); let d; try { d = await openPdf(new Uint8Array(await blob.arrayBuffer())); } catch (e) { if (/部品/.test(e.message)) throw e; throw new Error(e.name === 'PasswordException' ? 'パスワード付きのPDFは読めません。' : 'このPDFは開けませんでした。'); }
+  const pages = [], scans = [], N = Math.min(d.numPages, 10);
+  for (let n = 1; n <= N; n++) { const p = await d.getPage(n), v = p.getViewport({ scale: 1 }), items = (await p.getTextContent()).items.filter(i => i.str && i.str.trim()).map(i => ({ s: i.str, x: i.transform[4], y: i.transform[5], h: Math.abs(i.transform[3]) || i.height || 10, w: i.width })); if (items.reduce((s, i) => s + i.s.length, 0) >= 10) pages.push({ w: v.width, h: v.height, items }); else scans.push(p); }
+  const out = []; if (pages.length) out.push({ ...root.Yomitori.readPdf(pages, now), src: 'PDF' });
+  for (const p of scans) { const v = p.getViewport({ scale: 1650 / p.getViewport({ scale: 1 }).width }), c = document.createElement('canvas'); c.width = v.width; c.height = v.height; await p.render({ canvasContext: c.getContext('2d', { willReadFrequently: true }), viewport: v }).promise; out.push(await readCanvas(c, say, now)); }
+  if (d.numPages > N && out[0]) (out[0].warn = out[0].warn || []).push('PDFは10枚目までしか読んでいません。'); d.destroy(); return out;
+}
+root.Yomitori.tightLines = s => s.split('\n').map(root.Yomitori.tight).join('\n');
+root.Yomu = { file, bytes };
+})(self);
+</script>
+<script>
+/* 依頼の読み取り：画面の動き */
+{
+const $ = i => document.getElementById(i), Y = Yomitori;
+let got = [], names = [], queue = Promise.resolve(), gen = 0, timer;
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const say = (t, bad) => { $('say').hidden = !t; $('say').textContent = t || ''; $('say').classList.toggle('warn', !!bad); };
+const rows = (el, a) => { el.hidden = !a.length; el.replaceChildren(...a.map(t => { const p = document.createElement('p'); p.textContent = t; return p; })); };
+
+function draw() {
+  const t = $('txt').value.trim(), list = [...got]; if (t) list.unshift({ ...Y.readText(t), src: '文' });
+  $('have').replaceChildren(...names.map(n => { const l = document.createElement('li'); l.textContent = n; return l; }));
+  $('res').hidden = !list.length; if (!list.length) return;
+  const r = Y.merge(list), s = Y.format(r), n = (s.match(/★要確認/g) || []).length;
+  $('out').innerHTML = esc(s).replace(/★要確認/g, '<mark>★要確認</mark>');
+  rows($('warn'), [...(n ? ['★要確認が' + n + 'か所あります。送る前に、そこを直してください。'] : []), ...r.warn]);
+  const info = [...r.info];
+  if (list.some(x => x.src === '画像')) info.push('画像から読んだ字は、違っていることがあります。電話番号と住所は、元の画像と見比べてください。');
+  if (r.f.form === 'obento' && !r.f.docs) info.push('PDFも入れると、書類の渡し方が入ります。');
+  if (r.left.length) info.push('指示文に入れていない文：' + r.left.join(' ／ '));
+  rows($('info'), info);
+}
+function add(blob, name) {
+  const g = gen; queue = queue.then(async () => {
+    if (g !== gen) return; say('読んでいます');
+    try { const r = await Yomu.file(blob, t => g === gen && say(t)); if (g !== gen) return; got.push(...r); names.push(name || (r[0] && r[0].src) || 'ファイル'); say(''); draw(); $('res').scrollIntoView({ block: 'start' }); }
+    catch (e) { console.error(e); if (g === gen) say(e.message || '読み取れませんでした。', true); }
+  });
+}
+/** 貼られた文字。ショートカットから来たPDF・画像は、文字に直した形（Base64）で届く */
+function text(s) {
+  const b = s.replace(/^data:[^,]*,/, '').replace(/\s/g, '');
+  if (/^(JVBER|iVBOR|\/9j\/|R0lGOD|UklGR)[A-Za-z0-9+/=]{200,}$/.test(b)) { const a = Yomu.bytes(b); add(new Blob([a], { type: b.startsWith('JVBER') ? 'application/pdf' : 'image/png' }), b.startsWith('JVBER') ? 'PDF' : '画像'); return true; }
+  return false;
+}
+const put = s => { if (text(s)) return; $('txt').value = ($('txt').value.trim() ? $('txt').value.trim() + '\n\n' : '') + s; draw(); };
+
+/* 指でスクロールしたら、キーボードを閉じる */
+let ty = 0;
+document.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchmove', e => { const a = document.activeElement; if (a && (a.id === 'txt' || a.id === 'out') && Math.abs(e.touches[0].clientY - ty) > 12) { a.blur(); getSelection().removeAllRanges(); } }, { passive: true });
+
+$('txt').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(draw, 250); });
+$('file').addEventListener('change', e => { for (const f of e.target.files) add(f, f.name); e.target.value = ''; });
+document.addEventListener('paste', e => {
+  if (e.target.closest && e.target.closest('#out')) { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); return; }
+  const fs = [...e.clipboardData.files], t = e.clipboardData.getData('text/plain');
+  if (fs.length) { e.preventDefault(); fs.forEach(f => add(f, /pdf/.test(f.type) ? 'PDF' : '画像')); } else if (text(t)) e.preventDefault(); else if (e.target !== $('txt')) { e.preventDefault(); put(t); }
+});
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); for (const f of e.dataTransfer.files) add(f, f.name); } });
+
+if (window.top === window.self && navigator.clipboard && navigator.clipboard.read) $('paste').hidden = false;
+$('paste').addEventListener('click', async () => {
+  try { let any = false; for (const it of await navigator.clipboard.read()) { const ty = it.types.find(t => /^image\/|pdf/.test(t)) || it.types.find(t => t === 'text/plain'); if (!ty) continue; const b = await it.getType(ty); any = true; ty === 'text/plain' ? put(await b.text()) : add(b, /pdf/.test(ty) ? 'PDF' : '画像'); } if (!any) say('貼り付けられるものがありません。先に、LINEでコピーしてください。', true); }
+  catch (e) { say('貼り付けられませんでした。もう一度押して、「ペースト」を選んでください。', true); }
+});
+$('copy').addEventListener('click', async () => {
+  const s = $('out').innerText.replace(/\n{3,}/g, '\n\n').trim(); let ok = true;
+  try { await navigator.clipboard.writeText(s); } catch (e) { const r = document.createRange(); r.selectNodeContents($('out')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); ok = document.execCommand('copy'); g.removeAllRanges(); }
+  const n = (s.match(/★/g) || []).length; $('copy').textContent = !ok ? 'コピーできませんでした' : n ? 'コピーしました（★が' + n + 'か所残っています）' : 'コピーしました'; setTimeout(() => $('copy').textContent = 'コピー', 2500);
+});
+$('clear').addEventListener('click', () => { gen++; got = []; names = []; $('txt').value = ''; $('out').textContent = ''; say(''); draw(); scrollTo(0, 0); });
+
+/* Android：共有画面から直接受け取る。受け取ったらすぐ消す */
+if (document.querySelector('link[rel=manifest]') && window.top === window.self && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (location.hash === '#shared' && window.caches) (async () => {
+  history.replaceState(null, '', location.pathname); const c = await caches.open('share');
+  for (const k of await c.keys()) { const r = await c.match(k), n = decodeURIComponent(r.headers.get('x-name') || ''); await c.delete(k); n === 'text' ? put(await r.text()) : add(await r.blob(), n); }
+  await caches.delete('share');
+})();
+}
+</script>
+</body>
+</html>
