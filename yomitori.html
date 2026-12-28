@@ -23,6 +23,7 @@ mark{background:#fbd5da;color:#8d0c22;font-weight:700;border-radius:4px;padding:
 .warn{border:2px solid var(--red)}.note{font-size:15px}
 button,label.plus{border:0;border-radius:12px;min-height:52px;padding:8px 20px;background:var(--go);color:var(--got);font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;touch-action:manipulation}
 button:focus-visible,label.plus:focus-within{outline:3px solid #1b4f9c;outline-offset:2px}
+#cont{font-weight:700}#cont:not([hidden])+p{display:none}
 #paste1{width:100%;min-height:64px;font-size:19px;margin-top:12px}
 #bar{height:8px;border-radius:4px;background:#dfe3e8;margin-top:10px;overflow:hidden;width:min(220px,56vw)}#bar i{display:block;height:100%;width:8%;background:var(--go);border-radius:4px;transition:width .3s}
 footer{position:sticky;bottom:0;z-index:3;background:#fff;border-top:1px solid #d5d8dd;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}footer>div{max-width:696px;margin:0 auto}
@@ -40,14 +41,14 @@ details{width:100%}summary{cursor:pointer;font-weight:700;min-height:32px}
 <body>
 <header><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 84" width="222" height="49" role="img" aria-label="読み取りくん"><g stroke="#0f418f" stroke-width="6" stroke-linecap="round"><path d="M26 12H50"/><path d="M4 28H44"/><path d="M20 44H40"/></g><g stroke="#14213a" stroke-width="4" stroke-linecap="round"><path d="M10 58H36M58 73H66M124 73H176M190 73H214"/></g><g transform="translate(74 0) skewX(-14)"><path d="M0 9a6 6 0 0 1 6-6H240a6 6 0 0 1 6 6V60H0Z" fill="#0f418f"/><path fill="#fff" d="M34.6 33.3V43.3C34.6 47.9 35.4 49.5 39.3 49.5C40 49.5 40.8 49.5 41.5 49.5C44.5 49.5 45.8 47.8 46.2 41.9C44.8 41.5 42.6 40.7 41.6 39.8C41.6 44 41.4 44.7 40.9 44.7C40.8 44.7 40.4 44.7 40.2 44.7C39.8 44.7 39.8 44.5 39.8 43.3V33.3ZM10.7 25V29.1H21.7V25ZM11 14.2V18.4H21.6V14.2ZM10.7 30.3V34.5H21.7V30.3ZM9 19.5V23.8H22.9V19.5ZM10.6 35.7V49.1H15.1V47.6H21.8V45.9C22.8 47 23.9 48.7 24.3 49.8C31.6 46.7 32.6 41.2 32.8 33.3H27.8V31.8H39.8V35.3H45V27.5H22.8V35.3H27.6C27.3 40 26.5 43 21.8 45V35.7ZM30.9 13V15.6H23.4V20.1H30.9V21.7H24.7V26.2H43.5V21.7H36.5V20.1H44.6V15.6H36.5V13ZM15.1 40H17.2V43.3H15.1ZM80.6 25.8 74.5 25.1C74.6 26.4 74.6 28 74.5 29.7L74.5 30.1C72.3 29.2 69.9 28.5 67.3 28C68.6 24.9 69.9 21.9 70.9 20.3C71.2 19.7 71.8 19.2 72.4 18.5L68.7 15.6C67.9 15.9 66.7 16.2 65.6 16.3C63.7 16.4 60.2 16.5 57.9 16.5C57 16.5 55.6 16.5 54.5 16.4L54.7 22.3C55.8 22.2 57.3 22 58 22C59.8 21.9 62.4 21.8 63.9 21.7C63.2 23.2 62.2 25.5 61.3 27.6C53.5 28.1 48 32.8 48 38.9C48 43.2 50.7 45.7 54.4 45.7C57.4 45.7 59.4 44.4 61.1 41.9C62.4 39.8 63.8 36.3 65.1 33.1C68 33.6 70.7 34.6 73.2 36C71.8 39.1 69.2 42.5 63.6 45L68.6 49C73.4 46.4 76.3 43.2 78.1 39.2C79.1 40 80.1 40.8 81 41.6L83.7 35.1C82.7 34.5 81.4 33.6 79.9 32.8C80.2 30.6 80.5 28.3 80.6 25.8ZM58.9 33.1C58.1 35.1 57.2 37 56.5 38.2C55.8 39.1 55.4 39.5 54.7 39.5C53.9 39.5 53.4 39 53.4 38C53.4 36 55.4 33.8 58.9 33.1ZM110.3 23.4 104.9 24.4C106.1 30 107.6 34.9 109.9 39.1C108.2 41.4 106.3 43.2 104.1 44.6V20.3H105.2V23.3H115.7C115.1 26.8 114.3 30.1 113.1 33C111.8 30.1 110.9 26.8 110.3 23.4ZM85.6 40.4 86.6 46C90.1 45.4 94.4 44.7 98.7 44V49.7H104.1V45.7C105.1 46.8 106.3 48.4 106.9 49.6C109.3 48.1 111.4 46.3 113.2 44.2C114.9 46.3 116.9 48 119.2 49.5C120.1 48.1 121.8 45.9 123.1 44.9C120.5 43.5 118.4 41.5 116.6 39.1C119.4 33.8 121.1 27.1 121.8 18.5L118.1 17.7L117.1 17.8H106.3V15.1H86.5V20.3H89V40ZM94.3 20.3H98.7V23.1H94.3ZM94.3 28.1H98.7V31.1H94.3ZM94.3 36.1H98.7V38.8L94.3 39.3ZM137.9 14.8 131.5 14.5C131.5 15.5 131.4 17.3 131.2 18.9C130.6 23.4 130.2 27.6 130.2 31.2C130.2 33.8 130.5 36.3 130.7 37.8L136.5 37.4C136.3 35.7 136.2 34.5 136.2 33.7C136.2 28.6 140 21.9 144.4 21.9C147.1 21.9 149.1 24.6 149.1 30.4C149.1 39.6 143.3 42.1 134.7 43.4L138.2 48.8C148.8 46.9 155.4 41.5 155.4 30.4C155.4 21.7 151 16.4 145.5 16.4C141.5 16.4 138.5 18.8 136.5 21.2C136.7 19.4 137.5 16.1 137.9 14.8ZM190.9 18.6 185.5 13.8C184.8 14.9 183.4 16.2 182.1 17.5C179.5 19.9 174.6 24 171.5 26.5C167.4 29.9 167.2 32.2 171.1 35.6C174.6 38.6 180.1 43.3 182.3 45.5C183.5 46.8 184.8 48.2 186 49.5L191.5 44.5C187.6 40.8 180.1 35 177.5 32.8C175.7 31.1 175.6 30.8 177.5 29.1C179.9 27 184.7 23.3 187.1 21.5C188.2 20.7 189.5 19.7 190.9 18.6ZM223.4 17.4 216.7 14.7C215.9 16.6 215.1 18.1 214.6 19.2C212.6 22.8 205 38.5 202.1 46.2L208.7 48.4C209.4 46.3 210.5 42.1 211.4 39.9C212.7 36.7 214.5 34.3 216.9 34.3C218.1 34.3 218.7 35 218.8 36.1C218.9 37.4 218.9 40.6 219.1 42.6C219.2 45.7 221.6 48.2 225.9 48.2C232.1 48.2 235.8 43.8 237.8 37L232.7 32.8C231.6 38 229.8 41.8 226.9 41.8C225.9 41.8 225 41.3 224.8 40C224.6 38.6 224.7 35.4 224.6 34C224.4 30.7 222.8 28.8 219.7 28.8C218.5 28.8 217.2 28.9 216.1 29.3C217.9 26.1 220.1 22 222.1 19.2C222.6 18.6 222.9 17.9 223.4 17.4Z"/><path d="M252 20H288L316 41V60H252Z" fill="#14213a"/><path d="M262 28H284L301 42H262Z" fill="#fff"/></g><circle cx="92" cy="68" r="15" fill="#fff"/><circle cx="92" cy="68" r="11" fill="#14213a"/><circle cx="92" cy="68" r="4.6" fill="#fff"/><circle cx="120" cy="68" r="15" fill="#fff"/><circle cx="120" cy="68" r="11" fill="#14213a"/><circle cx="120" cy="68" r="4.6" fill="#fff"/><circle cx="332" cy="68" r="15" fill="#fff"/><circle cx="332" cy="68" r="11" fill="#14213a"/><circle cx="332" cy="68" r="4.6" fill="#fff"/></svg></h1></header>
 <main id="log">
-<div class="b" id="hello"><p>依頼を入れると、ドライバーへの指示文にして返します。</p><button id="paste1" type="button" hidden>貼り付けて読み取る</button></div>
+<div class="b" id="hello"><p id="cont" hidden>前に入れた依頼の続きです。別の依頼なら、先に「次の依頼へ」を押してください。</p><p>依頼を入れると、ドライバーへの指示文にして返します。</p><button id="paste1" type="button" hidden>コピーした依頼を貼り付ける</button></div>
 <section id="tips"><h2>こんな使い方ができます</h2><ul>
 <li><b>何通かに分かれた文を、1つにまとめる</b><span>届いた順に、続けて貼る</span></li>
 <li><b>文とPDFと画像を、合わせて読む</b><span>内容が違う所は、お知らせします</span></li>
 <li><b>時間などの変更を、自動で直す</b><span>「納品は12時に変更で」と続けて貼る</span></li>
 <li><b>足りない所を、赤で知らせる</b><span>押せば、その場で直せます</span></li>
 <li><b>できた文を、そのままLINEへ</b><span>「コピー」を押して、ドライバーに送る</span></li>
-</ul><p>送った文、PDF、画像は保存しません。</p></section>
+</ul><p>PDFと画像は残しません。文は、この端末の中だけに30分残ります。</p></section>
 <div class="b" id="say" role="status" hidden><span id="sayT"></span><div id="bar"><i></i></div></div>
 <div class="b warn" id="warn" hidden></div>
 <div class="b" id="chg" hidden></div>
@@ -189,7 +190,7 @@ function readPlan(T, now) {
     const w = l.match(new RegExp('^(' + TIME.source + ')\\s*(着車|集合|開始|スタート)$', 'i')); if (w) { cur = head = { t: time(w[1]), w: w[2] }; return; }
     if (isAddr(l) || SHORT.test(l)) { const a = splitAddr(l), o = cur || head || (head = { t: '' }); if (!o.addr) { o.addr = a.addr; if (a.name) o.name = cleanName(a.name); return; } }
     const v = l.match(/(軽バン|軽貨物|軽自動車|軽|ハイエース|ワンボックス|[24]t(?:トラック|車|ショート|ロング)?|バン|トラック)\s*(?:車両)?\s*を?\s*(\d+)\s*台/i); if (v) f.car = v[1] + ' ' + v[2] + '台';
-    const h = l.match(/(助手|作業員)\s*を?\s*(\d+)\s*(?:名|人)/); if (h) f.car = (f.car ? f.car + '、' : '') + h[1] + h[2] + '名';
+    const h = l.match(/(助手|作業員)\s*を?\s*(\d+)\s*(?:名|人)/); if (h) f.car = (f.car ? f.car + '、' : '') + '助手' + h[2] + '名';
     if ((v || h) && (POLITE.test(l) || l.length < 14)) return;
     if (/^[\d,]+\s*円\s*\(?(?:税[別込抜])?/.test(l) && !/代引|現金/.test(l)) { fare = l; return; }
     const t = l.match(TEL); if (t) { const n = l.slice(0, t.index).replace(/(?:TEL|電話|携帯|担当者?|連絡先)|[:\s]/gi, '').replace(/様$/, ''); let o = n ? who.find(x => x.n === n) : null; if (!o && !n) { const b = L.slice(0, i).reverse().find(x => x); const y = b && b.match(/^(\S{1,20})様$/); if (y) o = who.find(x => x.n === y[1]); } if (!o) who.push(o = { n }); o.tel = phone(t[0]); return; }
@@ -443,7 +444,7 @@ function readSlip(lines, cells, now) {
   const cut = s => s.split(/\s*(?:荷[受送]人\s*TEL|重量)/)[0].trim(), rName = cut(val('荷受人名称')), rTel = val('荷受人TEL'), rAddr = val('荷受人住所'), sName = cut(val('荷送人名称')), sTel = val('荷送人TEL'), sAddr = val('荷送人住所'), num = val('個数'), kg = val('重量'), from = (val('依頼箇所名').match(/[^\s]*(?:ロジス|営業所|支店|物流|運輸|船橋|\(営\))[^\s]*(?:\s*[^\s\d]*(?:営業所|支店))?/) || [''])[0].replace(/^[(]+(?=\(株|[^)]*$)/, '').replace(/ステイクス/, 'スティクス'); val('送り状番号'); val('発送日付'); val('依頼者'); val('依頼箇所長印');
   if (rAddr) { const a = splitAddr(tight(rAddr)); f.dAddr = isAddr(tight(rAddr)) || SHORT.test(tight(rAddr)) ? a.addr : ''; if (!f.dAddr) left.push('荷受人住所：' + rAddr); if (a.name && f.dAddr) f.dName2 = a.name; }
   f.dName = [cleanName(rName), f.dName2].filter(Boolean).join(' '); delete f.dName2;
-  const t = rTel.match(TEL); if (rTel && (t || !/参照/.test(rTel))) { const who = tight(t ? rTel.replace(t[0], ' ') : rTel).replace(/\(株(?!\))/, '(株)').replace(/様$/, '').trim(); f.dTel = [who ? who + '様' : '', t ? t[0] : ''].filter(Boolean).join(' '); }
+  const t = rTel.match(TEL); if (rTel && (t || !/参照/.test(rTel))) { const who = tight(t ? rTel.replace(t[0], ' ') : rTel).replace(/\(株(?!\))/, '(株)').replace(/(?<=\S)(?<!\()株(?![)式主])/, '(株)').replace(/様$/, '').trim(); f.dTel = [who ? who + '様' : '', t ? t[0] : ''].filter(Boolean).join(' '); }
   // 日時：「年・月・日・曜日」が並ぶ行。依頼日や発送日付は使わない
   const dl = has('指定日時'), top = L.filter(l => /住所|名称/.test(l.k)).reduce((m, l) => Math.min(m, l.y), 1e9), near = l => dl ? Math.abs(l.cy - dl.cy) < Math.max(dl.h * 1.6, l.h * 2.2) : l.y > top;
   const ys = L.filter(near).filter(l => /月/.test(l.t) && /\d/.test(l.t) || /20\d\d\s*年/.test(l.t) || /^\d{1,2}\s*年/.test(l.t)); let best = null;
@@ -453,12 +454,12 @@ function readSlip(lines, cells, now) {
   if (best && !/★/.test(best.d)) { const y = norm(best.row.map(l => l.t).join('')).match(/(20\d\d)/), n = (now || new Date()).getFullYear(); if (y && +y[1] < n && best.w < 2) best.d = Q + '（' + y[1] + '年と書いてあります。' + best.d.replace(/\(.*/, '') + '）'; }
   if (best) { f.date = best.d; f.dTime = best.t; best.row.forEach(l => used.add(l)); }
   if (f.dTime && /迄必着|まで必着/.test(all) && !/時間指定/.test(all)) f.dTime += '必着';
-  const txt = tight(L.map(l => l.t).join('\n')), wk = all.match(/作業員(?:のみ)?\D{0,3}(\d+)名/) || all.match(/助手[^\d有無]{0,2}(\d)[名人]/) || all.match(/(\d)名助手/), wt = all.match(/最大で?\s*([\d.]+)\s*時間/);
-  if (wk) f.car = (/作業員のみ/.test(all) ? '作業員のみ ' : '助手 ') + wk[1] + '名'; if (wt) f.work = '最大' + wt[1] + '時間'; f.only = /作業員のみ/.test(all);
+  const txt = tight(L.map(l => l.t).join('\n')), wk = all.match(/作業員(?:のみ)?\D{0,3}(\d+)名/) || all.match(/助手[^\d有無]{0,2}(\d)[名人]/) || all.match(/(\d)名助手/), wt = all.match(/最大で?\s*(\d+(?:\.\d)?)\s*(?:B\/?L\s*No\.?)?\s*時間/i);
+  if (wk) f.car = '助手' + wk[1] + '名'; if (wt) f.work = '最大' + wt[1] + '時間'; f.only = /作業員のみ/.test(all);
   const n1 = num.match(/(\d{1,4})\s*([個台箱本枚]?)/); if (n1) f.qty = n1[1] + (n1[2] || '個'); const g1 = kg.match(/([\d,.]+)/); if (g1) f.item = '重量' + g1[1] + 'kg';
   // 荷送人の住所の欄に、文で指示が書いてあることがある
   if (sAddr && !isAddr(tight(sAddr))) f.dNote = tight(sAddr).replace(/。$/, ''); else if (sAddr) f.sAddr = tight(sAddr); f.sName = cleanName(sName); if (sTel) f.sTel = sTel; if (from) f.from = from;
-  const sp = has('特記事項') || L.find(l => /^[※*]?特.{0,2}事.?[※*]?$/.test(tight(l.t))); if (sp) { const c = inside(sp), x0 = c && c.w < sp.w * 9 ? c.x - 5 : sp.x - sp.w * 1.6, nx = L.filter(l => /^(?:依頼箇所|依頼者|受領|料金)/.test(l.k) && l.y > sp.y + sp.h).sort((a, b) => a.y - b.y)[0]; L.filter(l => !used.has(l) && l !== sp && l.cx > x0 && l.x > x0 - 10 && l.y > sp.y + sp.h * .4 && (!nx || l.y < nx.y)).forEach(l => { const s = tight(l.t).replace(/^[・.\s]+/, ''); if (s.length > 1 && !/^\d+\./.test(s) && !/^(?:氏名|携帯|円|km)$/.test(s)) (f.memo = f.memo || []).push(s); }); if (f.memo) f.memo = f.memo.join(''); }
+  const sp = has('特記事項') || L.find(l => /^[※*]?特.{0,2}事.?[※*]?$/.test(tight(l.t))); if (sp) { const c = inside(sp), x0 = c && c.w < sp.w * 9 ? c.x - 5 : sp.x - sp.w * 1.6, nx = L.filter(l => /^(?:依頼箇所|依頼者|受領|料金)/.test(l.k) && l.y > sp.y + sp.h).sort((a, b) => a.y - b.y)[0]; L.filter(l => !used.has(l) && l !== sp && l.cx > x0 && l.x > x0 - 10 && l.y > sp.y + sp.h * .4 && (!nx || l.y < nx.y)).forEach(l => { const s = tight(l.t).replace(/^[・.\s]+/, ''); if (s.length > 1 && !/^\d+\./.test(s) && !/^(?:氏名|携帯|円|km)$/.test(s)) /返送|ご?返信/.test(s) && /作業員|助手|ドライバー|乗務員|↓/.test(s) ? 0 : (f.memo = f.memo || []).push(s); }); if (f.memo) f.memo = f.memo.join(''); }
   Object.keys(f).forEach(k => { if (!f[k]) delete f[k]; });
   return { f, left, warn, text: txt };
 }
@@ -505,9 +506,9 @@ function pick(l, re, conv) {
 }
 function change1(f, l) {
   const has = v => v && !/★/.test(v), said = (n, a, b) => n + 'を、' + (has(a) ? a + 'から' : '') + b + 'に変えました。';
-  const two = /引き?取|集荷/.test(l) && /納品|届|配達|卸/.test(l), side = two ? '' : { 引き取り: 'p', 納品: 'd' }[kind(l)] || '', name = { p: '引き取り', d: '納品' };
+  const two = /引き?取|集荷/.test(l) && /納品|届|配達|卸/.test(l), side = two ? '' : { 引き取り: 'p', 納品: 'd' }[kind(l)] || (f.only ? 'd' : ''), name = { p: '引き取り', d: '納品' };
   if (two) return null;
-  const set = (k, o) => { if (!o) return null; if (f[k] && o.old && has(f[k]) && flat(f[k]) !== flat(o.old)) return null; const b = f[k]; f[k] = o.v; return said(NAME[k], b, o.v); };
+  const set = (k, o) => { if (!o) return null; if (f[k] && o.old && has(f[k]) && flat(f[k]) !== flat(o.old)) return null; const b = f[k]; f[k] = o.v; return said(f.only && k === 'dTime' ? '開始の時間' : NAME[k], b, o.v); };
   if (TEL.test(l)) { const o = pick(l, TEL, phone); return side && !f.stops && o ? set(side === 'p' ? 'pPhone' : 'dTel', o) : null; }
   const one = '\\d{1,2}(?::\\d{2}|時半|時\\s*\\d{1,2}\\s*分|時(?!間))', T0 = new RegExp('(?:午前|午後)?\\s*' + one + '(?:\\s*(?:まで|以降|着|頃|必着))?');
   if (T0.test(l)) {
@@ -529,8 +530,42 @@ function change1(f, l) {
   return null;
 }
 /** list: [{src:'文'|'PDF'|'画像', f, left, warn}] */
+/** 「名前・携帯・車番」の並びを取り出す（助手だけの依頼で、あとから貼る） */
+const CARNO = '[一-龥ぁ-んァ-ヶ]{1,5}\\s*\\d{2,3}\\s*[ぁ-ん]り?\\s*[\\d・-]{1,5}|車両?\\s*(?:無し|なし|無)|電車';
+/** 集合時間の指示。「8:30集合」「集合は8時半」「30分前集合」 */
+function gather(text) {
+  let v = ''; const T = '(\\d{1,2}:\\d{2}|\\d{1,2}時(?:半|\\s*\\d{1,2}分)?)', re = new RegExp('^(?:[■・※*\\s]*)(?:(?:現地|現場)?集合(?:時間)?\\s*(?:は|が|:)?\\s*(?:' + T + '|(\\d{1,3})分前)|(?:' + T + '|(?:開始の?)?\\s*(\\d{1,3})分前)\\s*(?:に|の)?\\s*(?:現地|現場)?集合)(?:に変更)?(?:です|で|でお願い(?:いた|致)?します|(?:して)?(?:ください|下さい))*[。\\s]*$');
+  const rest = norm(text).split('\n').filter(l => { const m = l.trim().match(re); if (!m) return true; v = m[1] || m[3] ? time(m[1] || m[3]) : +(m[2] || m[4]); return false; }).join('\n').trim();
+  return { v, rest };
+}
+function people(text) {
+  const out = []; let truck = '';
+  const rest = norm(text).replace(new RegExp('(^|\\n)(合流[^\\n]*\\n+)?(?!担当|電話|携帯|連絡|納品|引)([一-龥ぁ-んァ-ヶー々][一-龥ぁ-んァ-ヶー々 ]{1,11}?)(?:様|さん)?[ \\n]+(?:TEL|携帯|電話)?[: ]*(' + TEL.source + ')(?:[ \\n]+(' + CARNO + '))?[ ]*(?=\\n|$)', 'g'), (m, a, t, n, tel, car) => { const v = [n.trim(), phone(tel), car || '']; if (t) truck = v.filter(Boolean).join('\n'); else out.push(v); return a; });
+  return { out, truck, rest: rest.trim() };
+}
+/** 助手だけの依頼（近鉄）。加藤さんがいつも送っている形 */
+function formatHelper(f) {
+  const o = [], a = String(f.dAddr || ''), m = a.match(/^(.*?\d+(?:-\d+)*)(?:\s+|(?=[^\d\-\s丁番号]))(.+)$/), t = String(f.dTime || '').match(/^(\d{1,2}):(\d{2})/), ok = t && !/〜|★/.test(f.dTime);
+  const w = String(f.work || '').match(/([\d.]+)時間/), n = +(String(f.car || '').match(/助手(\d+)名/) || [])[1] || 0, P = f.people || [];
+  o.push(f.date ? f.date.replace(/\((.)\)$/, '（$1）') : '配達日：' + Q);
+  if (f.extra) o.push('━━ 連絡事項 ━━', ...f.extra.map(x => '・' + x), '━━━━━━━━');
+  o.push(...(!a ? ['住所：' + Q] : m && !/★/.test(a) ? [m[1], m[2].trim()] : [a]), f.dName || '名前：' + Q);
+  const b = ok ? +t[1] * 60 + +t[2] - (typeof f.meet === 'number' ? f.meet : 20) : -1;
+  o.push(typeof f.meet === 'string' && f.meet ? f.meet + '集合' : b >= 0 ? Math.floor(b / 60) + ':' + String(b % 60).padStart(2, '0') + '集合' : '集合時間' + Q, f.dTime ? f.dTime + '開始' : '開始時間' + Q, w ? '最大' + Math.round(w[1] * 60) + '分の作業助手' : '作業時間' + Q);
+  if (f.sName) o.push('', '荷送人', f.sName);
+  o.push('', '合流トラックドライバー', f.truck || '※後ほど連絡致します', '', '⭐️備考', '台車持参', '私服厳禁/作業に準じた服装', '接客態度注意', 'サンダル厳禁');
+  if (f.dNote && !/車両?が?.{0,4}向か/.test(f.dNote)) o.push(...f.dNote.split('\n')); if (f.memo) o.push(f.memo);
+  o.push('', n ? '助手' + n + '名' : '助手の人数' + Q); P.forEach(v => o.push('', ...v.filter(Boolean))); for (let i = P.length; i < (n || 1); i++) o.push('', Q + '（名前・携帯・車番）');
+  return o.join('\n');
+}
+
 function merge(list) {
   const f = {}, info = [], warn = [], left = [];
+  // 助手だけの依頼：あとから貼った「名前・携帯・車番」を、助手の欄に入れる
+  if (list.some(r => r.f.only)) { list = list.map(r => { if (r.src !== '文' || !r.raw) return r; const g = gather(r.raw), p = people(g.rest); if (g.v) f.meet = g.v; if (!p.out.length && !p.truck && !g.v) return r; if (p.out.length) f.people = p.out; if (p.truck) f.truck = p.truck; return { ...(p.rest ? readText(p.rest) : { f: {}, left: [] }), src: '文' }; });
+    const s = list.find(r => r.f.only); if (!f.meet) for (const k of ['dNote', 'memo']) if (/集合/.test(s.f[k] || '')) { const g = gather(s.f[k].replace(/。/g, '\n')); if (g.v) f.meet = g.v; else warn.push('依頼書に集合の指示があります。集合時間を確かめてください：' + s.f[k]); }
+    const n = +(String(s.f.car || '').match(/(\d+)名/) || [])[1] || 0, k = (f.people || []).length; if (n && k > n) warn.push('依頼書は助手' + n + '名ですが、名前が' + k + '名分あります。');
+    if (!k) info.push('助手の「名前・携帯・車番」を続けて貼ると、一番下に入ります。'); if (s.f.dTel) info.push('現場の担当の連絡先は、いつもの形に無いので入れていません：' + s.f.dTel); }
   // 引き取り1か所・納品1か所の文は、書類と同じ欄にそろえてから合わせる
   if (list.some(r => !r.f.stops && (r.f.pAddr || r.f.dAddr))) list = list.map(r => { if (!r.f.stops) return r; const P = r.f.stops.filter(x => x.k === '引き取り'), D = r.f.stops.filter(x => x.k === '納品'), g = { ...r.f }; delete g.stops;
     if (P.length !== 1 || D.length !== 1 || r.f.stops.length !== 2) { warn.push('行き先が何か所もある文と、書類は、1つに合わせられません。書類の中身は、元の紙を見て足してください。'); return r; }
@@ -575,11 +610,12 @@ function merge(list) {
 
 /* ---------- 指示文にする ---------- */
 function format(r) {
+  if (r.f.slip && r.f.only) return formatHelper(r.f);
   const f = r.f, form = FORMS.find(x => x.id === f.form) || {}, o = [], L = (...a) => a.forEach(x => x && o.push(x));
   L('【' + (f.date ? (/^★/.test(f.date) ? '配達日：' + f.date : f.date) : '配達日：' + Q) + '】');
   if (f.extra) L('━━ 連絡事項 ━━', ...f.extra.map(x => '・' + x), '━━━━━━━━');
   if (f.order || form.needOrder) L('注文番号 ' + (f.order || Q));
-  if (f.car) L('車：' + f.car);
+  if (f.car) L((/^助手/.test(f.car) ? '' : '車：') + f.car);
   if (f.stops) f.stops.forEach(x => {
     o.push(''); L('■' + (x.t || '時間' + Q) + ' ' + (x.k || x.w || ''), x.maybe ? Q + ' ' + x.maybe + '様（この場所の名前ですか）' : '', [x.place, x.name].filter(Boolean).join(' '), x.addr || '住所：' + Q);
     (x.who || []).forEach(w => L('担当：' + w)); if (x.act && !/^(?:お?引き?取り|ピックアップ|集荷|お?届け|納品|到着|積み?込み?)$/.test(x.act)) L('内容：' + x.act);
@@ -786,24 +822,39 @@ const end = () => { const h = $('out').hidden ? $('say') : ['warn', 'chg', 'out'
 const say = (t, bad) => { $('say').hidden = !t; $('say').classList.toggle('warn', !!bad); $('sayT').textContent = t || ''; $('bar').hidden = !!bad; const m = /(\d+)%/.exec(t || ''); $('bar').firstElementChild.style.width = (m ? Math.max(8, m[1]) : 8) + '%'; };
 const rows = (el, a) => { el.replaceChildren(...a.map(t => { const p = document.createElement('p'); p.textContent = t; return p; })); return !!a.length; };
 /** 自分が送ったものの吹き出し */
-function mine(content, pic) { const d = document.createElement('div'); d.className = 'b me' + (pic ? ' pic' : ''); d.append(content); $('log').insertBefore(d, $('say')); $('paste1').hidden = $('tips').hidden = true; return d; }
+function mine(content, pic) { const d = document.createElement('div'); d.className = 'b me' + (pic ? ' pic' : ''); d.append(content); $('log').insertBefore(d, $('say')); $('paste1').hidden = $('tips').hidden = true; $('cont').hidden = true; fit(); return d; }
+
+/* LINEから飛ばすと、アプリが新しく開き直す。続きにできるよう、文と読み取った文字だけを、この端末に30分だけ残す。PDFと画像は残さない */
+const KEY = 'yomitori-keep', KEEP = 30 * 60e3; let at = 0, names = [], wipe = 0;
+const store = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && !v.off && !(Date.now() - v.at < KEEP)) { localStorage.removeItem(KEY); return null; } return v; } catch (e) { return null; } };
+const arm = () => { clearTimeout(wipe); wipe = setTimeout(load, KEEP + 1000); };
+const keep = () => { const draft = $('txt').value.trim(); if (!got.length && !texts.length && !draft) return; at = Date.now(); store({ at, texts, got, names, draft }); arm(); };
+/** 残してあるものを画面に戻す */
+function back(v) {
+  gen++; document.querySelectorAll('.me').forEach(e => e.remove()); at = v.at; texts = v.texts || []; got = v.got || []; names = v.names || []; $('txt').value = '';
+  if (v.draft) { texts.push(v.draft); names.push(v.draft); } // 「送る」を押す前に離れた文も、入れたことにする
+  names.forEach(n => mine(n)); $('cont').hidden = false; $('paste1').hidden = !canPaste; fit(); say(''); draw(); keep(); scrollTo(0, 0); requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, 0)));
+}
+/** 別のタブで続きを入れたり「次の依頼へ」を押したりしていたら、合わせる */
+const sync = () => { const v = load(); if (!v || !(v.at > at)) return; if (v.off) { if (got.length || texts.length || $('txt').value) reset(); at = v.at; } else back(v); };
 
 function draw() {
-  const list = [...got]; if (texts.length) list.unshift({ ...Y.readText(texts.join('\n\n')), src: '文' });
+  const list = [...got]; if (texts.length) list.unshift({ ...Y.readText(texts.join('\n\n')), src: '文', raw: texts.join('\n\n') });
   const on = !!list.length; for (const i of ['out', 'act']) $(i).hidden = !on; if (!on) { for (const i of ['warn', 'chg', 'info', 'leftBox']) $(i).hidden = true; return; }
   const r = Y.merge(list), un = list.length === 1 && list[0].unknown, s = Y.format(r), n = (s.match(/★要確認/g) || []).length;
-  $('out').innerHTML = esc(s).replace(/^(【.*】|■.*)$/gm, '<b>$1</b>').replace(/^━━ 連絡事項 ━━\n[^]*?\n━{8}$/m, m => '<span class="ex">' + m + '</span>').replace(/★要確認/g, '<mark>★要確認</mark>');
+  $('out').innerHTML = esc(s).replace(/^(【.*】|■.*|⭐️備考|助手\d+名|\d+:\d+(?:集合|開始))$/gm, '<b>$1</b>').replace(/^━━ 連絡事項 ━━\n[^]*?\n━{8}$/m, m => '<span class="ex">' + m + '</span>').replace(/★要確認/g, '<mark>★要確認</mark>');
   $('warn').hidden = !rows($('warn'), [...(n && !un ? ['赤い所が' + n + 'か所あります。押して直してから送ってください。'] : []), ...new Set(r.warn)]);
   const isC = t => t.includes('（文：'); $('chg').hidden = !rows($('chg'), r.info.filter(isC)); const info = r.info.filter(t => !isC(t)); if (list.some(x => x.src === '画像')) info.push('画像から読みました。電話番号と住所は、元の画像と見比べてください。送った画像を押すと、大きくなります。'); if (r.f.slip || r.f.pick) info.push('丸で囲んだ所と手書きは、読めないことがあります。'); if (r.f.form === 'obento' && !r.f.docs) info.push('PDFも送ると、書類の渡し方が入ります。');
   $('info').hidden = !rows($('info'), info); $('leftBox').hidden = !rows($('left'), r.left); $('leftBox').firstElementChild.open = texts.length > 1 || r.left.length < 4; end();
 }
 function add(blob, name) {
   const g = gen, img = /^image\//.test(blob.type); let u = '';
-  if (img) { u = URL.createObjectURL(blob); pics.push(u); const i = new Image(); i.src = u; i.alt = '送った画像。押すと大きくなります'; mine(i, true).onclick = () => { const b = new Image(), x = document.createElement('b'); b.src = u; b.alt = '元の画像'; x.textContent = '閉じる'; $('big').replaceChildren(b, x); $('big').hidden = false; }; } else mine(name || 'PDF');
+  if (img) { u = URL.createObjectURL(blob); pics.push(u); const i = new Image(); i.src = u; i.alt = '送った画像。押すと大きくなります'; names.push('画像'); mine(i, true).onclick = () => { const b = new Image(), x = document.createElement('b'); b.src = u; b.alt = '元の画像'; x.textContent = '閉じる'; $('big').replaceChildren(b, x); $('big').hidden = false; }; } else { names.push(name || 'PDF'); mine(name || 'PDF'); }
   say('読んでいます'); end();
   queue = queue.then(async () => {
     if (g !== gen) return;
-    try { const r = await Yomu.file(blob, t => g === gen && say(t)); if (g !== gen) return; got.push(...r); say(''); draw(); }
+    try { const r = await Yomu.file(blob, t => g === gen && say(t)); if (g !== gen) return; got.push(...r); say(''); draw(); keep(); }
     catch (e) { console.error(e); if (g === gen) { say(e.message || '読み取れませんでした。', true); end(); } }
   });
 }
@@ -812,10 +863,10 @@ function file64(s) {
   const b = s.replace(/^data:[^,]*,/, '').replace(/\s/g, ''); if (!/^(JVBER|iVBOR|\/9j\/|R0lGOD|UklGR)[A-Za-z0-9+/=]{200,}$/.test(b)) return false;
   const p = b.startsWith('JVBER'), ty = p ? 'application/pdf' : b.startsWith('/9j/') ? 'image/jpeg' : b.startsWith('iVBOR') ? 'image/png' : b.startsWith('R0l') ? 'image/gif' : 'image/webp'; add(new Blob([Yomu.bytes(b)], { type: ty }), p ? 'PDF' : ''); return true;
 }
-const put = s => { s = s.trim(); if (!s || file64(s)) return; texts.push(s); mine(s.length > 220 ? s.slice(0, 220) + '…' : s); say(''); draw(); };
+const put = s => { s = s.trim(); if (!s || file64(s)) return; texts.push(s); const n = s.length > 220 ? s.slice(0, 220) + '…' : s; names.push(n); mine(n); say(''); draw(); keep(); };
 
 /* 文の欄 */
-const fit = () => { const t = $('txt'); t.style.height = '52px'; t.style.height = Math.min(150, Math.max(52, t.scrollHeight + 2)) + 'px'; $('send').textContent = t.value.trim() || !canPaste ? '送る' : '貼り付け'; $('send').hidden = !t.value.trim() && !canPaste; };
+const fit = () => { const t = $('txt'); t.style.height = '52px'; t.style.height = Math.min(150, Math.max(52, t.scrollHeight + 2)) + 'px'; $('send').textContent = t.value.trim() || !canPaste ? '送る' : '貼り付け'; $('send').hidden = !t.value.trim() && (!canPaste || !$('paste1').hidden); };
 const canPaste = window.top === window.self && !!(navigator.clipboard && navigator.clipboard.read);
 $('paste1').hidden = !canPaste; fit(); $('txt').addEventListener('input', fit);
 $('send').addEventListener('click', () => { const t = $('txt'); if (t.value.trim()) { const v = t.value; t.value = ''; fit(); t.blur(); put(v); } else paste(); });
@@ -845,7 +896,9 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(s); } catch (e) { const r = document.createRange(); r.selectNodeContents($('out')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); ok = document.execCommand('copy'); g.removeAllRanges(); }
   const n = (s.match(/★/g) || []).length; $('copy').textContent = !ok ? 'コピーできません' : n ? 'コピー済み（★' + n + 'か所）' : 'コピーしました'; setTimeout(() => $('copy').textContent = 'コピー', 2500);
 });
-$('clear').addEventListener('click', () => { gen++; got = []; texts = []; pics.forEach(u => URL.revokeObjectURL(u)); pics = []; document.querySelectorAll('.me').forEach(e => e.remove()); $('txt').value = ''; fit(); $('out').textContent = ''; $('copy').textContent = 'コピー'; $('paste1').hidden = !canPaste; $('tips').hidden = false; say(''); draw(); scrollTo(0, 0); });
+function reset() { gen++; got = []; texts = []; names = []; clearTimeout(wipe); $('cont').hidden = true; pics.forEach(u => URL.revokeObjectURL(u)); pics = []; document.querySelectorAll('.me').forEach(e => e.remove()); $('txt').value = ''; $('out').textContent = ''; $('copy').textContent = 'コピー'; $('paste1').hidden = !canPaste; $('tips').hidden = false; fit(); say(''); draw(); scrollTo(0, 0); }
+$('clear').addEventListener('click', () => { reset(); at = Date.now(); store({ at, off: 1 }); });
+if (window.top === window.self) { sync(); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); else if ($('txt').value.trim()) keep(); }); addEventListener('pagehide', () => { if ($('txt').value.trim()) keep(); }); addEventListener('pageshow', e => { if (e.persisted) sync(); }); }
 
 /* Android：共有画面から直接受け取る。受け取ったらすぐ消す */
 if (document.querySelector('link[rel=manifest]') && window.top === window.self && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
