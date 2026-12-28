@@ -38,32 +38,48 @@ details{width:100%}summary{cursor:pointer;font-weight:700;min-height:32px}
 #dz{display:none;width:100%;flex-direction:column;gap:4px;margin-top:12px;padding:26px 16px;background:var(--bg);color:var(--ink);border:3px dashed var(--go)}#dz b{font-size:19px}#dz span{font-size:14px;font-weight:400;color:var(--sub)}#dz:hover{background:#fff}
 @media(hover:hover) and (pointer:fine){#dz{display:flex}#hello{width:100%;max-width:100%}}#log:has(.me) #dz{display:none}
 #drop{position:fixed;inset:0;z-index:8;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fffffff0;color:var(--go);border:8px dashed var(--go)}#drop b{font-size:40px;line-height:1.3}#drop span{font-size:20px;color:var(--ink)}
+#colL,#colR{display:contents}#ph{display:none}
 [hidden]{display:none!important}
+@media(min-width:1000px){
+#log{max-width:1320px;padding:28px 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+#colL,#colR{display:flex;flex-direction:column;gap:14px}
+#hello{width:100%;max-width:none;padding:22px 24px}#log #dz{display:flex;padding:40px 16px}#log:has(.me) #dz{padding:16px}#paste1[hidden]+#dz{margin-top:14px}#colL>#fare,#colL>#dist{width:100%;max-width:none}#colR>#info,#colR>#leftBox{order:2}#colR>#out{order:1}#dz b{font-size:21px}
+#tips ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tips #tipsH,#tips h2{margin-bottom:10px}#tips li{background:#fff;border:0;border-radius:12px;padding:13px 16px}
+#colR{background:#fff;border-radius:16px;padding:24px 26px;min-height:calc(100vh - 216px)}#colR>.b{max-width:none;width:100%}#colR>#out{padding:4px 2px;font-size:18px}#colR>.note,#colR>#chg{background:var(--bg)}
+#ph{display:block}#colR:has(>#out:not([hidden])) #ph{display:none}#ph h2{margin:0;font-size:21px;color:var(--go)}#ph p{margin:18px 0 8px;display:inline-block;background:var(--bg);color:var(--sub);border-radius:6px;padding:1px 12px;font-size:14px;font-weight:700}#phT{white-space:pre-wrap;line-height:1.75;color:#6a6f7a}
+footer{padding-left:0;padding-right:0}footer>div{max-width:1320px;padding:0 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:end}#inp{order:1}#act{order:2;margin:0}
+}
 @media(min-width:760px){#big img{width:100%}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px}header h1{flex:0 1 222px;min-width:0}header h1 svg{width:100%;height:auto}.co{font-size:clamp(13px,4.6vw,19px);white-space:nowrap;font-weight:800;color:#14213a}#way{display:grid;grid-template-columns:1fr 1fr;width:92%;border:2px solid var(--go);border-radius:12px;overflow:hidden}#way button{border-radius:0;background:#fff;color:var(--go);min-height:48px;padding:6px 8px}#way button[aria-pressed=true]{background:var(--go);color:#fff}.dg>div.on{background:var(--go);color:#fff}.dg>div:not(.on) b{font-weight:500}#fare{width:92%}#dist{width:92%}.dr{border-top:1px solid #cdd6e4;padding:10px 0 8px}.dr a{color:var(--go);font-weight:700;font-size:17px;display:inline-block;padding:4px 0}.dg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}.dg>div{background:#eef2f9;border-radius:10px;padding:8px 12px}.dg small,.dg b{display:block;line-height:1.4}.dg b{font-size:21px}.dp{color:var(--sub);font-size:13px;line-height:1.45;display:block}#fareB{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#fareB button{min-height:44px;padding:6px 14px;border:2px solid var(--go);border-radius:10px;background:#fff;color:var(--go);font-size:15px;font-weight:700;display:flex;align-items:center;text-decoration:none}#fareB button[aria-pressed=true]{background:var(--go);color:#fff}#who{display:grid;grid-template-columns:1fr 1fr;gap:0;width:92%;border:2px solid var(--go);border-radius:12px;overflow:hidden}#who button{border-radius:0;background:#fff;color:var(--go);min-height:48px;padding:6px 8px}#who button[aria-pressed=true]{background:var(--go);color:#fff}header{flex-wrap:wrap}#mode{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:696px;margin:0 auto 2px;padding:4px;background:#e3e9f3;border-radius:12px}#mode button{min-height:44px;padding:5px 8px;border-radius:9px;background:transparent;color:#14213a}#mode button[aria-pressed=true]{background:#14213a;color:#fff}#mode button:disabled{color:#6b7280;cursor:default}</style>
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}header h1{flex:0 1 222px;min-width:0}header h1 svg{width:100%;height:auto}.co{font-size:clamp(13px,4.6vw,19px);white-space:nowrap;font-weight:800;color:#14213a}#way,#car{display:grid;grid-template-columns:1fr 1fr;width:92%;border:2px solid var(--go);border-radius:12px;overflow:hidden}#way button,#car button{border-radius:0;background:#fff;color:var(--go);min-height:48px;padding:6px 8px}#way button[aria-pressed=true],#car button[aria-pressed=true]{background:var(--go);color:#fff}.dg>div.on{background:var(--go);color:#fff}.dg>div:not(.on) b{font-weight:500}#fare{width:92%}#dist{width:92%}.dr{border-top:1px solid #cdd6e4;padding:10px 0 8px}.dr a{color:var(--go);font-weight:700;font-size:17px;display:inline-block;padding:4px 0}.dg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}.dg>div{background:#eef2f9;border-radius:10px;padding:8px 12px}.dg small,.dg b{display:block;line-height:1.4}.dg b{font-size:21px}.dp{color:var(--sub);font-size:13px;line-height:1.45;display:block}#fareB{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#fareB button{min-height:44px;padding:6px 14px;border:2px solid var(--go);border-radius:10px;background:#fff;color:var(--go);font-size:15px;font-weight:700;display:flex;align-items:center;text-decoration:none}#fareB button[aria-pressed=true]{background:var(--go);color:#fff}#who{display:grid;grid-template-columns:1fr 1fr;gap:0;width:92%;border:2px solid var(--go);border-radius:12px;overflow:hidden}#who button{border-radius:0;background:#fff;color:var(--go);min-height:48px;padding:6px 8px}#who button[aria-pressed=true]{background:var(--go);color:#fff}@media(min-width:1000px){header.hd3{display:grid;grid-template-columns:1fr 480px 1fr;padding:12px 32px}header.hd3 h1{width:240px}header.hd3 #mode{order:2;width:100%;margin:0}header.hd3 .co{order:3;justify-self:end}}header{flex-wrap:wrap}#mode{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:696px;margin:0 auto 2px;padding:4px;background:#e3e9f3;border-radius:12px}#mode button{min-height:44px;padding:5px 8px;border-radius:9px;background:transparent;color:#14213a}#mode button[aria-pressed=true]{background:#14213a;color:#fff}#mode button:disabled{color:#6b7280;cursor:default}@media(min-width:1000px){#colR>#who,#colR>#way,#colR>#car{width:100%}#colR #dist .dg>div:not(.on){background:#fff}}</style>
 </head>
 <body>
-<header><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 84" width="222" height="49" role="img" aria-label="読み取りくん"><g stroke="#0f418f" stroke-width="6" stroke-linecap="round"><path d="M26 12H50"/><path d="M4 28H44"/><path d="M20 44H40"/></g><g stroke="#14213a" stroke-width="4" stroke-linecap="round"><path d="M10 58H36M58 73H66M124 73H176M190 73H214"/></g><g transform="translate(74 0) skewX(-14)"><path d="M0 9a6 6 0 0 1 6-6H240a6 6 0 0 1 6 6V60H0Z" fill="#0f418f"/><path fill="#fff" d="M34.6 33.3V43.3C34.6 47.9 35.4 49.5 39.3 49.5C40 49.5 40.8 49.5 41.5 49.5C44.5 49.5 45.8 47.8 46.2 41.9C44.8 41.5 42.6 40.7 41.6 39.8C41.6 44 41.4 44.7 40.9 44.7C40.8 44.7 40.4 44.7 40.2 44.7C39.8 44.7 39.8 44.5 39.8 43.3V33.3ZM10.7 25V29.1H21.7V25ZM11 14.2V18.4H21.6V14.2ZM10.7 30.3V34.5H21.7V30.3ZM9 19.5V23.8H22.9V19.5ZM10.6 35.7V49.1H15.1V47.6H21.8V45.9C22.8 47 23.9 48.7 24.3 49.8C31.6 46.7 32.6 41.2 32.8 33.3H27.8V31.8H39.8V35.3H45V27.5H22.8V35.3H27.6C27.3 40 26.5 43 21.8 45V35.7ZM30.9 13V15.6H23.4V20.1H30.9V21.7H24.7V26.2H43.5V21.7H36.5V20.1H44.6V15.6H36.5V13ZM15.1 40H17.2V43.3H15.1ZM80.6 25.8 74.5 25.1C74.6 26.4 74.6 28 74.5 29.7L74.5 30.1C72.3 29.2 69.9 28.5 67.3 28C68.6 24.9 69.9 21.9 70.9 20.3C71.2 19.7 71.8 19.2 72.4 18.5L68.7 15.6C67.9 15.9 66.7 16.2 65.6 16.3C63.7 16.4 60.2 16.5 57.9 16.5C57 16.5 55.6 16.5 54.5 16.4L54.7 22.3C55.8 22.2 57.3 22 58 22C59.8 21.9 62.4 21.8 63.9 21.7C63.2 23.2 62.2 25.5 61.3 27.6C53.5 28.1 48 32.8 48 38.9C48 43.2 50.7 45.7 54.4 45.7C57.4 45.7 59.4 44.4 61.1 41.9C62.4 39.8 63.8 36.3 65.1 33.1C68 33.6 70.7 34.6 73.2 36C71.8 39.1 69.2 42.5 63.6 45L68.6 49C73.4 46.4 76.3 43.2 78.1 39.2C79.1 40 80.1 40.8 81 41.6L83.7 35.1C82.7 34.5 81.4 33.6 79.9 32.8C80.2 30.6 80.5 28.3 80.6 25.8ZM58.9 33.1C58.1 35.1 57.2 37 56.5 38.2C55.8 39.1 55.4 39.5 54.7 39.5C53.9 39.5 53.4 39 53.4 38C53.4 36 55.4 33.8 58.9 33.1ZM110.3 23.4 104.9 24.4C106.1 30 107.6 34.9 109.9 39.1C108.2 41.4 106.3 43.2 104.1 44.6V20.3H105.2V23.3H115.7C115.1 26.8 114.3 30.1 113.1 33C111.8 30.1 110.9 26.8 110.3 23.4ZM85.6 40.4 86.6 46C90.1 45.4 94.4 44.7 98.7 44V49.7H104.1V45.7C105.1 46.8 106.3 48.4 106.9 49.6C109.3 48.1 111.4 46.3 113.2 44.2C114.9 46.3 116.9 48 119.2 49.5C120.1 48.1 121.8 45.9 123.1 44.9C120.5 43.5 118.4 41.5 116.6 39.1C119.4 33.8 121.1 27.1 121.8 18.5L118.1 17.7L117.1 17.8H106.3V15.1H86.5V20.3H89V40ZM94.3 20.3H98.7V23.1H94.3ZM94.3 28.1H98.7V31.1H94.3ZM94.3 36.1H98.7V38.8L94.3 39.3ZM137.9 14.8 131.5 14.5C131.5 15.5 131.4 17.3 131.2 18.9C130.6 23.4 130.2 27.6 130.2 31.2C130.2 33.8 130.5 36.3 130.7 37.8L136.5 37.4C136.3 35.7 136.2 34.5 136.2 33.7C136.2 28.6 140 21.9 144.4 21.9C147.1 21.9 149.1 24.6 149.1 30.4C149.1 39.6 143.3 42.1 134.7 43.4L138.2 48.8C148.8 46.9 155.4 41.5 155.4 30.4C155.4 21.7 151 16.4 145.5 16.4C141.5 16.4 138.5 18.8 136.5 21.2C136.7 19.4 137.5 16.1 137.9 14.8ZM190.9 18.6 185.5 13.8C184.8 14.9 183.4 16.2 182.1 17.5C179.5 19.9 174.6 24 171.5 26.5C167.4 29.9 167.2 32.2 171.1 35.6C174.6 38.6 180.1 43.3 182.3 45.5C183.5 46.8 184.8 48.2 186 49.5L191.5 44.5C187.6 40.8 180.1 35 177.5 32.8C175.7 31.1 175.6 30.8 177.5 29.1C179.9 27 184.7 23.3 187.1 21.5C188.2 20.7 189.5 19.7 190.9 18.6ZM223.4 17.4 216.7 14.7C215.9 16.6 215.1 18.1 214.6 19.2C212.6 22.8 205 38.5 202.1 46.2L208.7 48.4C209.4 46.3 210.5 42.1 211.4 39.9C212.7 36.7 214.5 34.3 216.9 34.3C218.1 34.3 218.7 35 218.8 36.1C218.9 37.4 218.9 40.6 219.1 42.6C219.2 45.7 221.6 48.2 225.9 48.2C232.1 48.2 235.8 43.8 237.8 37L232.7 32.8C231.6 38 229.8 41.8 226.9 41.8C225.9 41.8 225 41.3 224.8 40C224.6 38.6 224.7 35.4 224.6 34C224.4 30.7 222.8 28.8 219.7 28.8C218.5 28.8 217.2 28.9 216.1 29.3C217.9 26.1 220.1 22 222.1 19.2C222.6 18.6 222.9 17.9 223.4 17.4Z"/><path d="M252 20H288L316 41V60H252Z" fill="#14213a"/><path d="M262 28H284L301 42H262Z" fill="#fff"/></g><circle cx="92" cy="68" r="15" fill="#fff"/><circle cx="92" cy="68" r="11" fill="#14213a"/><circle cx="92" cy="68" r="4.6" fill="#fff"/><circle cx="120" cy="68" r="15" fill="#fff"/><circle cx="120" cy="68" r="11" fill="#14213a"/><circle cx="120" cy="68" r="4.6" fill="#fff"/><circle cx="332" cy="68" r="15" fill="#fff"/><circle cx="332" cy="68" r="11" fill="#14213a"/><circle cx="332" cy="68" r="4.6" fill="#fff"/></svg></h1><span class="co">for Minerva</span><div id="mode" role="group" aria-label="作る文"><button id="mF" type="button" aria-pressed="false">人を探す</button><button id="mD" type="button" aria-pressed="true">詳細を作る</button></div></header>
+<header class="hd3"><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 84" width="222" height="49" role="img" aria-label="読み取りくん"><g stroke="#0f418f" stroke-width="6" stroke-linecap="round"><path d="M26 12H50"/><path d="M4 28H44"/><path d="M20 44H40"/></g><g stroke="#14213a" stroke-width="4" stroke-linecap="round"><path d="M10 58H36M58 73H66M124 73H176M190 73H214"/></g><g transform="translate(74 0) skewX(-14)"><path d="M0 9a6 6 0 0 1 6-6H240a6 6 0 0 1 6 6V60H0Z" fill="#0f418f"/><path fill="#fff" d="M34.6 33.3V43.3C34.6 47.9 35.4 49.5 39.3 49.5C40 49.5 40.8 49.5 41.5 49.5C44.5 49.5 45.8 47.8 46.2 41.9C44.8 41.5 42.6 40.7 41.6 39.8C41.6 44 41.4 44.7 40.9 44.7C40.8 44.7 40.4 44.7 40.2 44.7C39.8 44.7 39.8 44.5 39.8 43.3V33.3ZM10.7 25V29.1H21.7V25ZM11 14.2V18.4H21.6V14.2ZM10.7 30.3V34.5H21.7V30.3ZM9 19.5V23.8H22.9V19.5ZM10.6 35.7V49.1H15.1V47.6H21.8V45.9C22.8 47 23.9 48.7 24.3 49.8C31.6 46.7 32.6 41.2 32.8 33.3H27.8V31.8H39.8V35.3H45V27.5H22.8V35.3H27.6C27.3 40 26.5 43 21.8 45V35.7ZM30.9 13V15.6H23.4V20.1H30.9V21.7H24.7V26.2H43.5V21.7H36.5V20.1H44.6V15.6H36.5V13ZM15.1 40H17.2V43.3H15.1ZM80.6 25.8 74.5 25.1C74.6 26.4 74.6 28 74.5 29.7L74.5 30.1C72.3 29.2 69.9 28.5 67.3 28C68.6 24.9 69.9 21.9 70.9 20.3C71.2 19.7 71.8 19.2 72.4 18.5L68.7 15.6C67.9 15.9 66.7 16.2 65.6 16.3C63.7 16.4 60.2 16.5 57.9 16.5C57 16.5 55.6 16.5 54.5 16.4L54.7 22.3C55.8 22.2 57.3 22 58 22C59.8 21.9 62.4 21.8 63.9 21.7C63.2 23.2 62.2 25.5 61.3 27.6C53.5 28.1 48 32.8 48 38.9C48 43.2 50.7 45.7 54.4 45.7C57.4 45.7 59.4 44.4 61.1 41.9C62.4 39.8 63.8 36.3 65.1 33.1C68 33.6 70.7 34.6 73.2 36C71.8 39.1 69.2 42.5 63.6 45L68.6 49C73.4 46.4 76.3 43.2 78.1 39.2C79.1 40 80.1 40.8 81 41.6L83.7 35.1C82.7 34.5 81.4 33.6 79.9 32.8C80.2 30.6 80.5 28.3 80.6 25.8ZM58.9 33.1C58.1 35.1 57.2 37 56.5 38.2C55.8 39.1 55.4 39.5 54.7 39.5C53.9 39.5 53.4 39 53.4 38C53.4 36 55.4 33.8 58.9 33.1ZM110.3 23.4 104.9 24.4C106.1 30 107.6 34.9 109.9 39.1C108.2 41.4 106.3 43.2 104.1 44.6V20.3H105.2V23.3H115.7C115.1 26.8 114.3 30.1 113.1 33C111.8 30.1 110.9 26.8 110.3 23.4ZM85.6 40.4 86.6 46C90.1 45.4 94.4 44.7 98.7 44V49.7H104.1V45.7C105.1 46.8 106.3 48.4 106.9 49.6C109.3 48.1 111.4 46.3 113.2 44.2C114.9 46.3 116.9 48 119.2 49.5C120.1 48.1 121.8 45.9 123.1 44.9C120.5 43.5 118.4 41.5 116.6 39.1C119.4 33.8 121.1 27.1 121.8 18.5L118.1 17.7L117.1 17.8H106.3V15.1H86.5V20.3H89V40ZM94.3 20.3H98.7V23.1H94.3ZM94.3 28.1H98.7V31.1H94.3ZM94.3 36.1H98.7V38.8L94.3 39.3ZM137.9 14.8 131.5 14.5C131.5 15.5 131.4 17.3 131.2 18.9C130.6 23.4 130.2 27.6 130.2 31.2C130.2 33.8 130.5 36.3 130.7 37.8L136.5 37.4C136.3 35.7 136.2 34.5 136.2 33.7C136.2 28.6 140 21.9 144.4 21.9C147.1 21.9 149.1 24.6 149.1 30.4C149.1 39.6 143.3 42.1 134.7 43.4L138.2 48.8C148.8 46.9 155.4 41.5 155.4 30.4C155.4 21.7 151 16.4 145.5 16.4C141.5 16.4 138.5 18.8 136.5 21.2C136.7 19.4 137.5 16.1 137.9 14.8ZM190.9 18.6 185.5 13.8C184.8 14.9 183.4 16.2 182.1 17.5C179.5 19.9 174.6 24 171.5 26.5C167.4 29.9 167.2 32.2 171.1 35.6C174.6 38.6 180.1 43.3 182.3 45.5C183.5 46.8 184.8 48.2 186 49.5L191.5 44.5C187.6 40.8 180.1 35 177.5 32.8C175.7 31.1 175.6 30.8 177.5 29.1C179.9 27 184.7 23.3 187.1 21.5C188.2 20.7 189.5 19.7 190.9 18.6ZM223.4 17.4 216.7 14.7C215.9 16.6 215.1 18.1 214.6 19.2C212.6 22.8 205 38.5 202.1 46.2L208.7 48.4C209.4 46.3 210.5 42.1 211.4 39.9C212.7 36.7 214.5 34.3 216.9 34.3C218.1 34.3 218.7 35 218.8 36.1C218.9 37.4 218.9 40.6 219.1 42.6C219.2 45.7 221.6 48.2 225.9 48.2C232.1 48.2 235.8 43.8 237.8 37L232.7 32.8C231.6 38 229.8 41.8 226.9 41.8C225.9 41.8 225 41.3 224.8 40C224.6 38.6 224.7 35.4 224.6 34C224.4 30.7 222.8 28.8 219.7 28.8C218.5 28.8 217.2 28.9 216.1 29.3C217.9 26.1 220.1 22 222.1 19.2C222.6 18.6 222.9 17.9 223.4 17.4Z"/><path d="M252 20H288L316 41V60H252Z" fill="#14213a"/><path d="M262 28H284L301 42H262Z" fill="#fff"/></g><circle cx="92" cy="68" r="15" fill="#fff"/><circle cx="92" cy="68" r="11" fill="#14213a"/><circle cx="92" cy="68" r="4.6" fill="#fff"/><circle cx="120" cy="68" r="15" fill="#fff"/><circle cx="120" cy="68" r="11" fill="#14213a"/><circle cx="120" cy="68" r="4.6" fill="#fff"/><circle cx="332" cy="68" r="15" fill="#fff"/><circle cx="332" cy="68" r="11" fill="#14213a"/><circle cx="332" cy="68" r="4.6" fill="#fff"/></svg></h1><span class="co">for Minerva</span><div id="mode" role="group" aria-label="作る文"><button id="mF" type="button" aria-pressed="false">人を探す</button><button id="mD" type="button" aria-pressed="true">詳細を作る</button></div></header>
 <main id="log">
+<div id="colL">
 <div class="b" id="hello"><p id="cont" hidden>前に入れた依頼の続きです。別の依頼なら、先に「次の依頼へ」を押してください。</p><p id="lead">依頼を入れると、ドライバーへの指示文にして返します。</p><button id="paste1" type="button" hidden>コピーした依頼を貼り付ける</button><button id="dz" type="button"><b>PDF・画像を、ここに引っ張って離す</b><span>押すと、ファイルを選べます。文は、コピーして Ctrl＋V（Macは ⌘＋V）</span></button></div>
 <section id="tips"><h2>こんな使い方ができます</h2><ul>
 <li><b>何通かに分かれた文を、1つにまとめる</b><span>届いた順に、続けて貼る</span></li>
 <li><b>文とPDFと画像を、合わせて読む</b><span>内容が違う所は、お知らせします</span></li>
 <li><b>時間などの変更を、自動で直す</b><span>「納品は12時に変更で」と続けて貼る</span></li>
-<li><b>人を探す文も作れる</b><span>「平塚発 ①静岡 ②船橋 いますか？」を貼る</span></li>
+<li><b>人を探す文も作れる</b><span>「平塚発 ①静岡 ②千葉 いますか？」を貼る</span></li>
 <li><b>足りない所を、赤で知らせる</b><span>押せば、その場で直せます</span></li>
 <li><b>できた文を、そのままLINEへ</b><span>「コピー」を押して、ドライバーに送る</span></li>
 </ul><p>PDFと画像は残しません。文は、この端末の中だけに30分残ります。</p></section>
 <div class="b" id="say" role="status" hidden><span id="sayT"></span><div id="bar"><i></i></div></div>
+</div>
+<div id="colR">
+<section id="ph" aria-hidden="true"><h2>できた文は、ここに出ます</h2><p>例</p><div id="phT"></div></section>
 <div class="b warn" id="warn" hidden></div>
 <div class="b" id="chg" hidden></div>
 <div id="who" role="group" aria-label="だれに送る文か" hidden><button id="who1" type="button">ドライバー用</button><button id="who2" type="button">協力会社用</button></div>
+<div id="car" role="group" aria-label="車の数" hidden><button id="carS" type="button">1か所ずつ別の車</button><button id="carO" type="button">1台で全部回る</button></div>
 <div id="way" role="group" aria-label="高速か下道か" hidden><button id="wayH" type="button">高速</button><button id="wayL" type="button">下道</button></div>
 <div class="b note" id="fare" hidden><p><b>金額</b>　選ぶか、下の欄に「5000円」と送る。行き先ごとなら「①5000円」</p><div id="fareB"></div></div>
 <div class="b" id="out" contenteditable="true" role="textbox" aria-multiline="true" aria-label="ドライバーへの指示文。押すと直せます" hidden></div>
 <div class="b note" id="dist" hidden><p><b>距離</b>（送る文には入りません）</p><p id="distT" role="status" hidden></p><div id="distB"></div></div>
 <div class="b note" id="info" hidden></div>
 <div class="b note" id="leftBox" hidden><details><summary>指示文に入れていない文</summary><div id="left"></div></details></div>
+</div>
 </main>
 <footer><div>
 <div id="act" hidden><button id="clear" type="button">次の依頼へ</button><button id="copy" type="button">コピー</button></div>
@@ -555,7 +571,7 @@ function people(text) {
   const rest = norm(text).replace(new RegExp('(^|\\n)(合流[^\\n]*\\n+)?(?!担当|電話|携帯|連絡|納品|引)([一-龥ぁ-んァ-ヶー々][一-龥ぁ-んァ-ヶー々 ]{1,11}?)(?:様|さん)?[ \\n]+(?:TEL|携帯|電話)?[: ]*(' + TEL.source + ')(?:[ \\n]+(' + CARNO + '))?[ ]*(?=\\n|$)', 'g'), (m, a, t, n, tel, car) => { const v = [n.trim(), phone(tel), car || '']; if (t) truck = v.filter(Boolean).join('\n'); else out.push(v); return a; });
   return { out, truck, rest: rest.trim() };
 }
-/* ---------- 人を探す文。「平塚発 ①静岡 ③船橋 いますか？」を、ドライバーや協力会社に送る形にする ---------- */
+/* ---------- 人を探す文。「平塚発 ①静岡 ②千葉 いますか？」を、ドライバーや協力会社に送る形にする ---------- */
 const F_NO = '[①-⑳]', F_ASK = /(?:いま|おり|いらっしゃい|おられ)(?:す|せん|ます|ません)でしょうか|いますか|いませんか|おりますか|いらっしゃいますか|探して|探し|空いて|空き(?:車|は|が|あり|ます)|動け(?:る|ます)/;
 const F_WHEN = /本日|今日|明日|明後日|あす|あさって|これから|今から|なる早|至急|\d{1,2}\s*[\/月]\s*\d{1,2}|\d{1,2}\s*(?::\d{2}|時)|[午]?[前後]中|午前|午後|朝|夕方|夜|着車|積み?時間/;
 const F_DONE = /決まり|決まっ|埋ま|キャンセル|終了|なくな|不要/;
@@ -566,7 +582,7 @@ const isRate = s => /^(?:\d[\d,]*\s*(?:円|表|万円?)?\s*〜\s*)?\d[\d,.]*\s*(
 function readFind(t) {
   const f = { when: [], from: '', to: [], more: [], toll: '', rate: '', n: '' }, info = [], left = [], gone = new Set();
   const L = String(t).replace(/\r/g, '').replace(new RegExp('(\\S)[ \\u3000]*(?=' + F_NO + ')', 'g'), (m, a) => /[①-⑳、,・と]/.test(a) ? m : a + '\n').replace(/[→⇒]/g, '\n↓\n').split('\n').map(s => s.replace(/^(?:お世話|お疲れ|おつかれ)[^。！!\n]*?(?:す|した)[。！!]?/, '').replace(/^[\s\u3000]+|[\s\u3000]+$/g, '')).filter(Boolean);
-  let plain = false;
+  let plain = false, near = -9;
   L.forEach((s, i) => {
     let m; const z = s.normalize('NFKC');
     if (/^[↓⬇]/.test(s)) { plain = true; return; }
@@ -578,24 +594,26 @@ function readFind(t) {
     if (plain && !f.to.length && F_ASK.test(s) && (m = s.match(/^([^\s\u3000、？?]+?)(?:[\s\u3000、]+(.*?))?(?:いま|おり|いらっしゃい|空いて|動け|探し).*$/))) { f.to.push({ no: '', v: m[1].replace(/(?:着|行き|まで)$/, '') }); const c = (m[2] || '').normalize('NFKC').match(/^(.*?)\s*(\d+)\s*台/); const v = (c ? c[1] : m[2] || '').trim(); if (v) f.more.push(v); if (c) f.n = c[2]; return; }
     if ((m = z.match(/(\d+)\s*(?:台|名)/)) && F_ASK.test(s)) { if (+m[1] > 1 || !/各|ずつ/.test(s)) f.n = m[1]; return; }
     if (/^(?:お世話|お疲れ|おつかれ|こんにちは|おはよう|よろしく|宜しく)/.test(s) || /(?:です|と申します)。?$/.test(s) && /株|社|\S{1,6}の\S+です/.test(s)) return;
-    if ((m = s.match(/^(.*?)[\s\u3000]*発(?:[\s\u3000]*(?:で|の|、|案件).*)?$/)) && m[1] && !/\d/.test(m[1].split(/[\s\u3000]+/).pop())) { const p = m[1].split(/[\s\u3000]+/), k = p.pop(); if (p.length && F_WHEN.test(p.join(' '))) f.when.push(p.join('　')); f.from = k; return; }
+    if ((m = s.match(/^(.*?)[\s\u3000]*発(?:[\s\u3000]*(?:で|の|、|案件).*)?$/)) && m[1] && !/\d/.test(m[1].split(/[\s\u3000]+/).pop())) { const p = m[1].split(/[\s\u3000]+/), k = p.pop(); if (p.length && F_WHEN.test(p.join(' '))) f.when.push(p.join('　')); f.from = k; near = i; return; }
     if (!f.from && /^[↓⬇]/.test(L[i + 1] || '')) { f.from = s; return; }
     if (F_WHEN.test(z) && !F_ASK.test(s)) { if (!f.when.includes(s)) f.when.push(s); return; }
     if (F_ASK.test(s)) { if (F_WHEN.test(z)) { m = z.match(/本日これから|本日|今日|明後日|明日/); if (m && !f.when.join('').includes(m[0])) f.when.push(m[0]); } return; }
     if (plain && !f.to.length && s.length < 20) { f.to.push({ no: '', v: s.replace(/[\s\u3000]*(?:着|行き)$/, '') }); return; }
+    if (!plain && !f.to.length && i === near + 1 && /^[一-龥ァ-ヶぁ-ん々]{2,9}$/.test(s) && !/軽|車|バン|トン|荷|個|便|名|人/.test(s)) { f.to.push({ no: '', v: s.replace(/(?:着|行き|まで)$/, '') }); return; }
     f.more.push(s);
   });
   f.to = f.to.filter(x => !gone.has(x.no)).sort((a, b) => a.no < b.no ? -1 : a.no > b.no ? 1 : 0);
-  if (f.to.length > 1 && !f.n) info.push('番号ごとに1台ずつ探す文にしました。1台で全部回る話なら、直してください。');
+  f.one = /(?:1|１|一)台で(?:全部|全て|すべて|まとめ|回)|全部回|全て回|すべて回|積み合わせ|積合せ/.test(String(t));
   return { f, info };
 }
 /** co が true なら協力会社用（運賃の表を入れる） */
 const isLow = s => /下道|高速(?:道路)?(?:は|の)?(?:使用|利用)?(?:不可|なし|無し|禁止|NG|使わ)/.test(s);
-function findText(f, co, rate, low) {
+function findText(f, co, rate, low, one) {
+  one = f.to.length > 1 && (one == null ? f.one : one);
   if (low == null) low = !!f.low; const toll = low ? '下道にて' : f.toll && !f.low ? f.toll : '片道高速別途にて';
-  const o = ['お世話になります。', '', ...(f.when.length ? f.when : [Q + '（日付・着車時間）']), '', f.from || Q + '（積み地）', '↓', ...(f.to.length ? f.to.map(x => x.no + x.v + (co && x.fare ? '　' + x.fare : '')) : [Q + '（行き先）']), '', ...f.more, ...(f.more.length ? [''] : [])];
+  const o = ['お世話になります。', '', ...(f.when.length ? f.when : [Q + '（日付・着車時間）']), '', f.from || Q + '（積み地）', '↓', ...(f.to.length ? f.to.flatMap((x, i) => [...(one && i ? ['↓'] : []), x.no + x.v + (co && x.fare ? '　' + x.fare : '')]) : [Q + '（行き先）']), '', ...f.more, ...(f.more.length ? [''] : [])];
   if (co && !(f.to.length && f.to.every(x => x.fare))) o.push(rate || f.rate || Q + '（金額）'); o.push(toll, '');
-  o.push(f.n ? f.n + '台探してます' : f.to.length > 1 ? '各1台ずつ探してます' : '1台探してます'); return o.join('\n');
+  o.push(one ? '1台で全部回れる方、探してます' : f.n > 1 || f.n && f.to.length < 2 ? f.n + '台探してます' : f.to.length > 1 ? '各1台ずつ探してます' : '1台探してます'); return o.join('\n');
 }
 
 /** 助手だけの依頼 */
@@ -876,21 +894,21 @@ root.Yomu = { file, bytes };
 const $ = i => document.getElementById(i), Y = Yomitori;
 let got = [], texts = [], pics = [], queue = Promise.resolve(), gen = 0;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const end = () => { const h = $('out').hidden ? $('say') : ['warn', 'chg', 'who', 'out'].map($).find(e => !e.hidden) || $('out'); requestAnimationFrame(() => { const t = h.getBoundingClientRect().top + scrollY - document.querySelector('header').offsetHeight - 12; scrollTo({ top: h.hidden ? document.body.scrollHeight : t }); }); };
+const end = () => { if (matchMedia('(min-width:1000px)').matches) { scrollTo({ top: 0 }); return; } const h = $('out').hidden ? $('say') : ['warn', 'chg', 'who', 'out'].map($).find(e => !e.hidden) || $('out'); requestAnimationFrame(() => { const t = h.getBoundingClientRect().top + scrollY - document.querySelector('header').offsetHeight - 12; scrollTo({ top: h.hidden ? document.body.scrollHeight : t }); }); };
 const say = (t, bad) => { $('say').hidden = !t; $('say').classList.toggle('warn', !!bad); $('sayT').textContent = t || ''; $('bar').hidden = !!bad; const m = /(\d+)%/.exec(t || ''); $('bar').firstElementChild.style.width = (m ? Math.max(8, m[1]) : 8) + '%'; };
 const rows = (el, a) => { el.replaceChildren(...a.map(t => { const p = document.createElement('p'); p.textContent = t; return p; })); return !!a.length; };
 /** 自分が送ったものの吹き出し */
-function mine(content, pic) { const d = document.createElement('div'); d.className = 'b me' + (pic ? ' pic' : ''); d.append(content); $('log').insertBefore(d, $('say')); $('paste1').hidden = $('tips').hidden = true; $('cont').hidden = true; fit(); return d; }
+function mine(content, pic) { const d = document.createElement('div'); d.className = 'b me' + (pic ? ' pic' : ''); d.append(content); $('say').before(d); $('paste1').hidden = $('tips').hidden = true; $('cont').hidden = true; fit(); return d; }
 
 /* LINEから飛ばすと、アプリが新しく開き直す。続きにできるよう、文と読み取った文字だけを、この端末に30分だけ残す。PDFと画像は残さない */
 const KEY = 'yomitori-keep', KEEP = 30 * 60e3; let at = 0, names = [], wipe = 0;
 const store = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
 const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && !v.off && !(Date.now() - v.at < KEEP)) { localStorage.removeItem(KEY); return null; } return v; } catch (e) { return null; } };
 const arm = () => { clearTimeout(wipe); wipe = setTimeout(load, KEEP + 1000); };
-const keep = () => { const draft = $('txt').value.trim(); if (!got.length && !texts.length && !draft) return; at = Date.now(); store({ at, texts, got, names, draft, way }); arm(); };
+const keep = () => { const draft = $('txt').value.trim(); if (!got.length && !texts.length && !draft) return; at = Date.now(); store({ at, texts, got, names, draft, way, car }); arm(); };
 /** 残してあるものを画面に戻す */
 function back(v) {
-  gen++; document.querySelectorAll('.me').forEach(e => e.remove()); at = v.at; texts = v.texts || []; got = v.got || []; names = v.names || []; way = v.way || ''; $('txt').value = '';
+  gen++; document.querySelectorAll('.me').forEach(e => e.remove()); at = v.at; texts = v.texts || []; got = v.got || []; names = v.names || []; way = v.way || ''; car = v.car || ''; $('txt').value = '';
   if (v.draft) { texts.push(v.draft); names.push(v.draft); } // 「送る」を押す前に離れた文も、入れたことにする
   names.forEach(n => mine(n)); $('cont').hidden = false; $('paste1').hidden = !canPaste; fit(); say(''); draw(); keep(); scrollTo(0, 0); requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, 0)));
 }
@@ -900,51 +918,64 @@ const sync = () => { const v = load(); if (!v || !(v.at > at)) return; if (v.off
 
 
 // 人を探す文。ドライバー用と協力会社用を、上のボタンで切り替える。金額は毎回ちがうので、自動では入れない。使った金額は、この端末だけが候補として覚える
-let co = false, way = '', mode = ''; // mode：'' は自動、'd' は詳細、'f' は人を探す
+let co = false, way = '', car = '', mode = ''; // mode：'' は自動、'd' は詳細、'f' は人を探す
 const isF = () => !got.length && (mode ? mode === 'f' : Y.isFind(findText()));
-const modeShow = () => { const f = isF(); $('mD').setAttribute('aria-pressed', !f); $('mF').setAttribute('aria-pressed', f); $('mF').disabled = !!got.length; $('lead').textContent = f ? '元請けからの「〇〇発、いますか？」の文を貼ると、人を探す文にして返します。' : '依頼を入れると、ドライバーへの指示文にして返します。'; };
+const modeShow = () => { const f = isF(); $('mD').setAttribute('aria-pressed', !f); $('mF').setAttribute('aria-pressed', f); $('mF').disabled = !!got.length; example(f); $('lead').textContent = f ? '元請けからの「〇〇発、いますか？」の文を貼ると、人を探す文にして返します。' : '依頼を入れると、ドライバーへの指示文にして返します。'; };
 for (const [i, v] of [['mD', 'd'], ['mF', 'f']]) $(i).addEventListener('click', () => { mode = v; $('copy').textContent = 'コピー'; draw(); });
 const rateKey = 'yomitori-rate', LATER = '金額は稼働後に確定', rates = () => { try { const v = JSON.parse(localStorage.getItem(rateKey) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+// 打つ欄と距離の場所。パソコンでは左、スマホでは文の近く
+const tools = near => { if (matchMedia('(min-width:1000px)').matches) $('colL').append($('fare'), $('dist')); else { $('out').before($('fare')); if (near) $('fare').before($('dist')); else $('info').before($('dist')); } };
 const findText = () => texts.filter(t => !Y.isRate(t)).join('\n');
 const rateNow = () => texts.filter(Y.isRate).pop() || '';
 // 距離。地名だけを自分たちのGASに送り、Googleマップの距離（高速ありと下道）を受け取る
 const DIST = 'https://script.google.com/macros/s/AKfycbwFC_Q75a2sUxejQKSBtzAwCo3Y5MgLy_Uey28SKSLZlHvhpp8nuytxkRYzDtDq5Tc5/exec', known = {}; let distNo = 0;
 const hm = m => m < 60 ? m + '分' : Math.floor(m / 60) + '時間' + (m % 60 ? m % 60 + '分' : '');
 const place = s => String(s || '').replace(/^日本、?\s*/, '').replace(/^〒[\d-]+\s*/, '');
-async function dist(f, low) {
-  const my = ++distNo, box = $('dist'), to = f.from ? f.to : []; box.hidden = !to.length; if (!to.length) return;
-  const key = x => f.from + '|' + x.v, url = x => 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + encodeURIComponent(f.from) + '&destination=' + encodeURIComponent(x.v);
+async function dist(f, low, one) {
+  const my = ++distNo, box = $('dist'), legs = f.from ? f.to.map((x, i) => ({ no: x.no, v: x.v, from: one && i ? f.to[i - 1].v : f.from })) : []; box.hidden = !legs.length; if (!legs.length) return;
+  const key = x => x.from + '|' + x.v, url = (a, b, w) => 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + encodeURIComponent(a) + '&destination=' + encodeURIComponent(b) + (w && w.length ? '&waypoints=' + encodeURIComponent(w.join('|')) : '');
   const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
+  const link = (t, h) => { const a = el('a', '', t + '　地図'); a.href = h; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+  const pair = (h, l, same) => { const g = el('div', 'dg'); for (const [n, v, on] of [[same ? '一番早い道（高速なし）' : '高速', h, !low], ['下道', l, low]]) { const c = el('div', on ? 'on' : ''); c.append(el('small', '', n), el('b', '', Math.round(v.km * 10) / 10 + 'km'), el('small', '', '約' + hm(v.min))); g.append(c); } return g; };
   const show = msg => {
-    $('distT').textContent = msg || ''; $('distT').hidden = !msg;
-    $('distB').replaceChildren(...to.map(x => { const d = known[key(x)], o = el('div', 'dr'), h = el('a', '', x.no + x.v + '　地図'); h.href = url(x); h.target = '_blank'; h.rel = 'noopener noreferrer'; o.append(h);
-      if (d && d.high && d.low) { const same = !d.high.hw || d.high.km === d.low.km, g = el('div', 'dg'); for (const [n, v, on] of [[same ? '一番早い道（高速なし）' : '高速', d.high, !low], ['下道', d.low, low]]) { const c = el('div', on ? 'on' : ''); c.append(el('small', '', n), el('b', '', v.km + 'km'), el('small', '', '約' + hm(v.min))); g.append(c); } o.append(g, el('small', 'dp', place(d.high.a) + ' → ' + place(d.high.b))); }
-      else if (d) o.append(el('small', 'dp', d.error || '距離が出ませんでした。地図で見てください。')); return o; }));
+    $('distT').textContent = msg || ''; $('distT').hidden = !msg; const ds = legs.map(x => known[key(x)]), out = [];
+    if (one) { const o = el('div', 'dr'); o.append(link('全部回った合計', url(f.from, legs[legs.length - 1].v, legs.slice(0, -1).map(x => x.v)))); if (ds.every(d => d && d.high && d.low)) { const sum = k => ds.reduce((a, d) => ({ km: a.km + d[k].km, min: a.min + d[k].min }), { km: 0, min: 0 }); o.append(pair(sum('high'), sum('low')), el('small', 'dp', '番号の順に回ったときの距離です。戻りは入っていません。')); } else if (!msg) o.append(el('small', 'dp', '出ない区間があるので、合計は出せません。')); out.push(o); }
+    legs.forEach((x, i) => { const d = ds[i], o = el('div', 'dr'); o.append(link((one ? x.from + ' → ' : '') + x.no + x.v, url(x.from, x.v)));
+      if (d && d.high && d.low) o.append(pair(d.high, d.low, !d.high.hw || d.high.km === d.low.km), el('small', 'dp', place(d.high.a) + ' → ' + place(d.high.b)));
+      else if (d) o.append(el('small', 'dp', d.error || '距離が出ませんでした。地図で見てください。')); out.push(o); });
+    $('distB').replaceChildren(...out);
   };
-  const need = DIST ? to.filter(x => !known[key(x)]) : []; show(need.length ? '距離を調べています' : ''); if (!need.length) return;
-  try { const q = await fetch(DIST + '?from=' + encodeURIComponent(f.from) + '&to=' + encodeURIComponent(need.map(x => x.v).join('|'))), j = await q.json(); if (!j.ok) throw 0; j.list.forEach((d, i) => { known[key(need[i])] = d; }); if (my === distNo) show(''); }
-  catch (e) { if (my === distNo) show('距離を調べられませんでした。「地図」を押すと、Googleマップで見られます。'); }
+  const need = DIST ? legs.filter(x => !known[key(x)]) : []; show(need.length ? '距離を調べています' : ''); if (!need.length) return;
+  try {
+    const by = {}; need.forEach(x => (by[x.from] = by[x.from] || []).push(x));
+    await Promise.all(Object.keys(by).map(async a => { const q = await fetch(DIST + '?from=' + encodeURIComponent(a) + '&to=' + encodeURIComponent(by[a].map(x => x.v).join('|'))), j = await q.json(); if (!j.ok) throw 0; j.list.forEach((d, i) => { known[key(by[a][i])] = d; }); }));
+    if (my === distNo) { show('');  }
+  } catch (e) { if (my === distNo) show('距離を調べられませんでした。「地図」を押すと、Googleマップで見られます。'); }
 }
 function setRate(v) { texts = texts.filter(t => !Y.isRate(t)); texts.push(v); $('copy').textContent = 'コピー'; draw(); keep(); }
+
 function drawFind(t) {
-  const r = Y.readFind(t), f = r.f, rate = rateNow(), low = way ? way === 'low' : !!f.low, s = Y.findText(f, co, rate, low), n = (s.match(/★要確認/g) || []).length, w = [];
+  
+  const r = Y.readFind(t), f = r.f, rate = rateNow(), low = way ? way === 'low' : !!f.low, one = f.to.length > 1 && (car ? car === 'one' : f.one), s = Y.findText(f, co, rate, low, one), n = (s.match(/★要確認/g) || []).length, w = [];
   if (rate && rate !== LATER) { try { localStorage.setItem(rateKey, JSON.stringify([rate, ...rates().filter(x => x !== rate)].slice(0, 5))); } catch (e) {} }
   for (const i of ['out', 'act', 'who']) $(i).hidden = false; $('who1').setAttribute('aria-pressed', !co); $('who2').setAttribute('aria-pressed', co);
-  $('way').hidden = false; $('wayH').setAttribute('aria-pressed', !low); $('wayL').setAttribute('aria-pressed', low);
-  $('fare').hidden = !co; if (co) $('fare').before($('dist')); else $('info').before($('dist')); if (co) {
+  $('way').hidden = false; $('car').hidden = f.to.length < 2; $('carS').setAttribute('aria-pressed', !one); $('carO').setAttribute('aria-pressed', one); $('wayH').setAttribute('aria-pressed', !low); $('wayL').setAttribute('aria-pressed', low);
+  $('fare').hidden = !co; tools(co); if (co) {
     $('fareB').replaceChildren(...[LATER, ...rates()].map(v => { const b = document.createElement('button'); b.type = 'button'; b.textContent = v; b.setAttribute('aria-pressed', v === rate); b.onclick = () => setRate(v); return b; }));
   }
   $('out').innerHTML = esc(s).replace(/★要確認/g, '<mark>★要確認</mark>');
   if (n) w.push('赤い所が' + n + 'か所あります。続けて貼るか、押して直してから送ってください。');
   if (co && !rate && f.rate) w.push('元の文にあった「' + f.rate + '」を入れています。元請けの金額でないか、見てください。');
-  const info = [...r.info]; if (!co && (rate || f.rate || f.to.some(x => x.fare))) info.push('金額は、ドライバー用には入れていません。'); if (!f.toll && !way) info.push('高速か下道かが書かれていないので、「高速」にしています。違うときは「下道」を押してください。');
-  $('warn').hidden = !rows($('warn'), w); $('chg').hidden = $('leftBox').hidden = true; $('info').hidden = !rows($('info'), info); dist(f, low); end();
+  const info = [...r.info]; if (!co && (rate || f.rate || f.to.some(x => x.fare))) info.push('金額は、ドライバー用には入れていません。'); if (f.to.length > 1 && !car && !f.one) info.push('行き先ごとに別の車で探す文にしています。1台で全部回るなら、「1台で全部回る」を押してください。'); if (!f.toll && !way) info.push('高速か下道かが書かれていないので、「高速」にしています。違うときは「下道」を押してください。');
+  $('warn').hidden = !rows($('warn'), w); $('chg').hidden = $('leftBox').hidden = true; $('info').hidden = !rows($('info'), info); dist(f, low, one); end();
 }
+for (const [i, v] of [['carS', 'sep'], ['carO', 'one']]) $(i).addEventListener('click', () => { car = v; $('copy').textContent = 'コピー'; drawFind(findText()); keep(); });
 for (const [i, v] of [['wayH', 'high'], ['wayL', 'low']]) $(i).addEventListener('click', () => { way = v; $('copy').textContent = 'コピー'; drawFind(findText()); keep(); });
 for (const [i, v] of [['who1', false], ['who2', true]]) $(i).addEventListener('click', () => { co = v; $('copy').textContent = 'コピー'; drawFind(findText()); });
 
 function draw() {
-  $('who').hidden = $('way').hidden = $('fare').hidden = $('dist').hidden = true; modeShow(); if (isF() && findText()) return drawFind(findText());
+  
+  $('who').hidden = $('way').hidden = $('car').hidden = $('fare').hidden = $('dist').hidden = true; modeShow(); if (isF() && findText()) return drawFind(findText());
   const list = [...got]; if (texts.length) list.unshift({ ...Y.readText(texts.join('\n\n')), src: '文', raw: texts.join('\n\n') });
   const on = !!list.length; for (const i of ['out', 'act']) $(i).hidden = !on; if (!on) { for (const i of ['warn', 'chg', 'info', 'leftBox']) $(i).hidden = true; return; }
   const r = Y.merge(list), un = list.length === 1 && list[0].unknown, s = Y.format(r), n = (s.match(/★要確認/g) || []).length;
@@ -1006,7 +1037,11 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(s); } catch (e) { const r = document.createRange(); r.selectNodeContents($('out')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); ok = document.execCommand('copy'); g.removeAllRanges(); }
   const n = (s.match(/★/g) || []).length; $('copy').textContent = !ok ? 'コピーできません' : n ? 'コピー済み（★' + n + 'か所）' : 'コピーしました'; setTimeout(() => $('copy').textContent = 'コピー', 2500);
 });
-function reset() { gen++; co = false; mode = way = ''; got = []; texts = []; names = []; clearTimeout(wipe); $('cont').hidden = true; pics.forEach(u => URL.revokeObjectURL(u)); pics = []; document.querySelectorAll('.me').forEach(e => e.remove()); $('txt').value = ''; $('out').textContent = ''; $('copy').textContent = 'コピー'; $('paste1').hidden = !canPaste; $('tips').hidden = false; fit(); say(''); draw(); scrollTo(0, 0); }
+function reset() { gen++; co = false; mode = way = car = ''; got = []; texts = []; names = []; clearTimeout(wipe); $('cont').hidden = true; pics.forEach(u => URL.revokeObjectURL(u)); pics = []; document.querySelectorAll('.me').forEach(e => e.remove()); $('txt').value = ''; $('out').textContent = ''; $('copy').textContent = 'コピー'; $('paste1').hidden = !canPaste; $('tips').hidden = false; fit(); say(''); draw(); scrollTo(0, 0); }
+/* パソコンの右側に、できあがりの例を出す */
+const sample = '1月12日\n引き取り 9:00\n東京都江東区見本1-2-3\n見本商店\n納品 11:00\n千葉県市川市見本4-5-6\n見本クリニック\n荷物：段ボール10箱';
+const example = f => { let s = ''; try { s = f ? Y.findText(Y.readFind('本日これから\nなる早着車\n平塚発\n①静岡\n②千葉\nいますか').f, false) : Y.format(Y.merge([{ ...Y.readText(sample), src: '文', raw: sample }])); } catch (e) {} $('phT').textContent = s.length > 420 ? s.slice(0, 420).replace(/\n[^\n]*$/, '') + '\n…' : s; };
+example(false);
 $('clear').addEventListener('click', () => { reset(); at = Date.now(); store({ at, off: 1 }); });
 if (window.top === window.self) { sync(); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); else if ($('txt').value.trim()) keep(); }); addEventListener('pagehide', () => { if ($('txt').value.trim()) keep(); }); addEventListener('pageshow', e => { if (e.persisted) sync(); }); }
 
